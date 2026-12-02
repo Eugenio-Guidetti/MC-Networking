@@ -7,7 +7,7 @@ Data: 30/07/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.RouterBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.networkDevices.RoutingTable;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.networkDevices.RoutingTable;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalMode;
 import eu.eugenioguidetti.mcnetworking.terminal.command.TerminalCommand;

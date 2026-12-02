@@ -7,9 +7,9 @@ Data: 17/08/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.TestClient;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.TestServer;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.TransportProtocol;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.TestClientL4Job;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.TestServerL4Job;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import org.jspecify.annotations.NonNull;
 
@@ -39,11 +39,11 @@ public class TestCommand implements TerminalCommand
 
         if (args[1].equals("client"))
         {
-            session.getDevice().startJob(new TestClient(l4netEntity, TransportProtocol.UDP, porta), true);
+            session.getDevice().startJob(new TestClientL4Job(l4netEntity, TransportProtocol.TCP, porta), true);
         }
         else if (args[1].equals("server"))
         {
-            session.getDevice().startJob(new TestServer(l4netEntity, TransportProtocol.UDP, porta), false);
+            session.getDevice().startJob(new TestServerL4Job(l4netEntity, TransportProtocol.TCP, porta), false);
         }
     }
 

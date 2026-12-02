@@ -6,8 +6,8 @@ Cognome: Guidetti
 Data: 01/08/2026
  */
 
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.ArpManager;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.Job;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l3.ArpManager;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.protocol.IcmpManager;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalCache;
 import net.minecraft.core.BlockPos;

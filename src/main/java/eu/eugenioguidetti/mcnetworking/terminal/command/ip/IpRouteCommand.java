@@ -7,10 +7,10 @@ Data: 01/08/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.RouterBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.NetworkInterface;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.networkDevices.RoutingTable;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4CidrAddress;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkInterface;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.networkDevices.RoutingTable;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4CidrAddress;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalMode;
 import eu.eugenioguidetti.mcnetworking.terminal.command.UndoableTerminalCommand;
@@ -103,7 +103,8 @@ public class IpRouteCommand implements UndoableTerminalCommand
 
             if (nextHop.equals(nic.getIpAddress().address()))
             {
-                throw new IllegalArgumentException(Component.translatable("mcnetworking.cli.command.ip.route.invalid_next_hop_this_router")
+                throw new IllegalArgumentException(Component
+                                                           .translatable("mcnetworking.cli.command.ip.route.invalid_next_hop_this_router")
                                                            .getString());
             }
 

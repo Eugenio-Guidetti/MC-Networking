@@ -7,7 +7,7 @@ Data: 29/09/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.AbstractL3NetworkingBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.ArpManager;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l3.ArpManager;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.command.TerminalCommand;
 import net.minecraft.network.chat.Component;

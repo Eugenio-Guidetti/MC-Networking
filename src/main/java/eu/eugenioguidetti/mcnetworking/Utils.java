@@ -6,9 +6,9 @@ Cognome: Guidetti
 Data: 06/06/2026
  */
 
-import eu.eugenioguidetti.mcnetworking.simulation.NetworkInterface;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.AbstractL3Engine;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4Address;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkInterface;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.AbstractL3Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;

@@ -8,12 +8,12 @@ Data: 03/10/2026
 
 import eu.eugenioguidetti.mcnetworking.GlobalConstants;
 import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.endDevices.EndDeviceL4Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.endDevices.EndDeviceL4Engine;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.Job;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4Address;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.TransportProtocol;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.TransportSegment;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportSegment;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -24,7 +24,7 @@ public abstract class L4Job extends Job
 {
     protected final HostBlockEntity l4netEntity;
     private final EndDeviceL4Engine l4Engine;
-    private final TransportProtocol protocol;
+    protected final TransportProtocol protocol;
     private final boolean isDynamicPort;
     private int localPort;
 
@@ -62,6 +62,8 @@ public abstract class L4Job extends Job
     {
         if (isDynamicPort)
         {
+            // Client
+
             this.localPort = l4Engine.allocateDynamicPort(protocol, this);
             if (this.localPort < GlobalConstants.WELl_KNOWN_PORTS_FIRST) // allocateDynamicPort restituisce -1 solo se fallisce (porte esaurite)
             {
@@ -72,6 +74,8 @@ public abstract class L4Job extends Job
         }
         else
         {
+            // Server / Demone
+
             if (!l4Engine.bindPort(this.localPort, protocol, this))
             {
                 session.sendOutput(String.format("Porta %s già in uso\n", this.localPort));

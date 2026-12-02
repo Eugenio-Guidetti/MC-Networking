@@ -7,11 +7,11 @@ Data: 03/06/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.registry.ModBlockEntities;
-import eu.eugenioguidetti.mcnetworking.simulation.NetworkInterface;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.endDevices.EndDeviceL2Engine;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.networkDevices.RoutingL3Engine;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.networkDevices.RoutingTable;
-import eu.eugenioguidetti.mcnetworking.simulation.models.MacAddress;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkInterface;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.endDevices.EndDeviceL2Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.networkDevices.RoutingL3Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.networkDevices.RoutingTable;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.MacAddress;
 import eu.eugenioguidetti.mcnetworking.simulation.models.cables.ConnectorType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

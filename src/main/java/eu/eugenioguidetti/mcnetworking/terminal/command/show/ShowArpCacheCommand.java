@@ -7,8 +7,8 @@ Data: 30/07/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.AbstractL3NetworkingBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.ArpManager;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4Address;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l3.ArpManager;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalMode;
 import eu.eugenioguidetti.mcnetworking.terminal.command.TerminalCommand;

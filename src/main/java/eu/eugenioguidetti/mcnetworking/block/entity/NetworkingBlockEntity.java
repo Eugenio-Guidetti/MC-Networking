@@ -8,12 +8,12 @@ Data: 03/06/2026
 
 import eu.eugenioguidetti.mcnetworking.MCNetworking;
 import eu.eugenioguidetti.mcnetworking.client.rendering.CablesRenderPipeline;
-import eu.eugenioguidetti.mcnetworking.simulation.NetworkInterface;
-import eu.eugenioguidetti.mcnetworking.simulation.NetworkReceiver;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkInterface;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkReceiver;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkStack;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.Job;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4CidrAddress;
-import eu.eugenioguidetti.mcnetworking.simulation.models.MacAddress;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4CidrAddress;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.MacAddress;
 import eu.eugenioguidetti.mcnetworking.simulation.models.cables.CableType;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalCache;

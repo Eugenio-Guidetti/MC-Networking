@@ -8,15 +8,16 @@ Data: 25/05/2026
 
 import eu.eugenioguidetti.mcnetworking.block.custom.HostBlock;
 import eu.eugenioguidetti.mcnetworking.block.registry.ModBlockEntities;
-import eu.eugenioguidetti.mcnetworking.simulation.NetworkInterface;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.endDevices.EndDeviceL2Engine;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.endDevices.EndDeviceL3Engine;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.endDevices.EndDeviceL4Engine;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.MacAddress;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkInterface;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.endDevices.EndDeviceL2Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.endDevices.EndDeviceL3Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.endDevices.EndDeviceL4Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.MacAddress;
 import eu.eugenioguidetti.mcnetworking.simulation.models.cables.ConnectorType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -67,6 +68,15 @@ public class HostBlockEntity extends AbstractL3NetworkingBlockEntity
     }
 
 
+    /**
+     * @return L'indirizzo IPv4 dell'unica interfaccia (eth0) attiva
+     */
+    public Ipv4Address getIpAddress()
+    {
+        return getInterface("eth0").getIpAddress().address();
+    }
+
+
     // --- Salvataggio/caricamento defaultGateway e dnsServer in NBT ---
 
     @Override
@@ -91,5 +101,12 @@ public class HostBlockEntity extends AbstractL3NetworkingBlockEntity
 
         this.l3Engine.setDefaultGateway(input.getString("DefaultGateway").map(Ipv4Address::new).orElse(null));
         this.dnsServer = input.getString("DnsServer").map(Ipv4Address::new).orElse(null);
+    }
+
+    @Override
+    public void tickServer(Level level)
+    {
+        super.tickServer(level);
+        l4Engine.tick();
     }
 }

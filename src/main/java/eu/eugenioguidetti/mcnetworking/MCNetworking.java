@@ -29,6 +29,10 @@ TODO:
  - DNS
  .
  --- WebUI: ---
+ - Disallineamento posizione verticale cli-input-row
+ .
+ --- Layer4: ---
+ - TCP: Interfaccia TcpSocketListener per i job TCP
  .
  */
 

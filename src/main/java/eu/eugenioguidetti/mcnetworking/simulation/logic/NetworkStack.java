@@ -7,9 +7,17 @@ Data: 12/06/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.NetworkingBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.MacAddress;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.*;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.AbstractL3Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.L2Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.L3Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.L4Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.MacAddress;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l2.EthernetFrame;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l3.Ipv4Packet;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportSegment;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

@@ -29,7 +29,7 @@ public record OpenTerminalS2CPayload(List<String> history, boolean showPrompt, S
             "open_terminal"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, OpenTerminalS2CPayload> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8.apply(
-                                                                                                                          ByteBufCodecs.list()),
+                                                                                                                           ByteBufCodecs.list()),
                                                                                                                    OpenTerminalS2CPayload::history,
                                                                                                                    ByteBufCodecs.BOOL,
                                                                                                                    OpenTerminalS2CPayload::showPrompt,

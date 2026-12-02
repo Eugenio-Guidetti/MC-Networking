@@ -7,14 +7,14 @@ Data: 11/08/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.AbstractL3NetworkingBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.L4Engine;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.L4Engine;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.Job;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.PingJob;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.TraceRouteJob;
-import eu.eugenioguidetti.mcnetworking.simulation.models.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.IcmpPayload;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.Ipv4Packet;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.TransportSegment;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l3.PingJob;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l3.TraceRouteJob;
+import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l3.IcmpPayload;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l3.Ipv4Packet;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportSegment;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;

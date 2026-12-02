@@ -9,7 +9,7 @@ Data: 07/06/2026
 import com.mojang.blaze3d.platform.InputConstants;
 import eu.eugenioguidetti.mcnetworking.MCNetworking;
 import eu.eugenioguidetti.mcnetworking.networking.packet.*;
-import eu.eugenioguidetti.mcnetworking.simulation.NetworkReceiver;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkReceiver;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalSignal;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

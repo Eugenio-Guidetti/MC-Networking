@@ -9,7 +9,7 @@ Data: 04/06/2026
 import eu.eugenioguidetti.mcnetworking.block.entity.NetworkingBlockEntity;
 import eu.eugenioguidetti.mcnetworking.item.ModItems;
 import eu.eugenioguidetti.mcnetworking.networking.packet.OpenTerminalS2CPayload;
-import eu.eugenioguidetti.mcnetworking.simulation.NetworkReceiver;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.NetworkReceiver;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalCache;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
