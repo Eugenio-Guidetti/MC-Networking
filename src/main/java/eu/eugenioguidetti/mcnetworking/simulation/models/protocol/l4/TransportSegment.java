@@ -8,6 +8,7 @@ Data: 02/10/2026
 
 import eu.eugenioguidetti.mcnetworking.GlobalConstants;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 
 /**
  *
@@ -21,7 +22,7 @@ public interface TransportSegment extends NetworkPayload
 
     TransportProtocol protocol();
 
-    NetworkPayload payload();
+    L7Payload payload();
 
     static boolean isValidPort(int port)
     {

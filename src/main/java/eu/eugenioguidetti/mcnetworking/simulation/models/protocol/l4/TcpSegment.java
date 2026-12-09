@@ -6,7 +6,7 @@ Cognome: Guidetti
 Data: 02/06/2026
  */
 
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Fragment;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -17,7 +17,7 @@ import java.util.EnumSet;
  * @author Eugenio Guidetti
  */
 public record TcpSegment(int sourcePort, int destPort, int sequenceNumber, int ackNumber, EnumSet<TcpFlag> flags,
-                         @Nullable NetworkPayload payload) implements TransportSegment
+                         @Nullable L7Fragment payload) implements TransportSegment
 {
     public static final int TCP_HEADER_LENGTH = 20;
 

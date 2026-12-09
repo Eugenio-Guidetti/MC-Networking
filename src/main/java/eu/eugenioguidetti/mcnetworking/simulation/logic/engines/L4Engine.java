@@ -7,10 +7,10 @@ Data: 02/10/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l3.IcmpPayload;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportSegment;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -29,7 +29,7 @@ public interface L4Engine
 
     void sendSegment(@NonNull TransportSegment segment, @NonNull Ipv4Address destIp);
 
-    void sendPayload(@NonNull NetworkPayload payload,
+    void sendPayload(@NonNull L7Payload payload,
                      @NonNull Ipv4Address destIp,
                      int sourcePort,
                      int destPort,

@@ -7,26 +7,30 @@ Data: 17/08/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.protocol.TcpConnection;
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportSegment;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.ApplicationPayload;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jspecify.annotations.NonNull;
 
 /**
  *
  * @author Eugenio Guidetti
  */
-public class TestClientL4Job extends L4Job
+public class TestClientL4Job extends TcpL4Job
 {
     private boolean ricevuto = false;
-    private final int destPort;
 
-    public TestClientL4Job(HostBlockEntity netEntity, TransportProtocol protocol, int destPort)
+    private final int destPort;
+    private final Ipv4Address ipServer;
+
+    public TestClientL4Job(HostBlockEntity netEntity, Ipv4Address ipServer, int destPort)
     {
-        super(netEntity, protocol);
+        super(netEntity);
 
         this.destPort = destPort;
+        this.ipServer = ipServer;
     }
 
     @Override
@@ -36,18 +40,29 @@ public class TestClientL4Job extends L4Job
 
         session.updateOutput();
 
-        ApplicationPayload payload = new ApplicationPayload("MESSAGGIO");
-        Ipv4Address destIp = new Ipv4Address("192.168.1.15");
+        L7Payload payload = new ApplicationPayload("MESSAGGIO");
 
-        sendData(payload, destIp, destPort);
+        sendData(payload, ipServer, destPort);
     }
 
     @Override
-    public void onSegmentReceived(@NonNull TransportSegment segment, @NonNull Ipv4Address sourceIp)
+    public void handlePayload(@NonNull NetworkPayload payload, @NonNull TcpConnection connection)
     {
-        session.sendOutput(segment + "\n");
+        session.sendOutput(payload + "\n");
 
         ricevuto = true;
+
+        connection.close();
+    }
+
+    @Override
+    public void onTcpConnectionClosed(@NonNull TcpConnection connection)
+    {
+        super.onTcpConnectionClosed(connection);
+
+        session.sendOutput("Connessione chiusa\n");
+
+        terminate();
     }
 
     @Override

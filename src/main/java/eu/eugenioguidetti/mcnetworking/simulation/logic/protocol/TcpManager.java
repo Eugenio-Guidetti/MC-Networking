@@ -10,8 +10,11 @@ import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.endDevices.EndDeviceL4Engine;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.L4Job;
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.*;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TcpConnectionKey;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TcpFlag;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TcpSegment;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;
@@ -65,15 +68,15 @@ public class TcpManager
             return true;
         }
 
+        // Porta chiusa
         TcpSegment rstSegment = getRstSegment(segment);
         l4Engine.sendSegment(rstSegment, sourceIp);
 
-        // Porta chiusa
         return true;
     }
 
 
-    public void sendPayload(int sourcePort, int destPort, @NonNull Ipv4Address destIp, @NonNull NetworkPayload payload)
+    public void sendPayload(int sourcePort, int destPort, @NonNull Ipv4Address destIp, @NonNull L7Payload payload)
     {
         TcpConnectionKey connectionKey = new TcpConnectionKey(l4NetEntity.getIpAddress(), sourcePort, destIp, destPort);
         TcpConnection connection;
@@ -90,10 +93,10 @@ public class TcpManager
             connection = new TcpConnection(connectionKey, l4Engine, this);
             activeConnections.put(connectionKey, connection);
 
-            connection.sendSynSegment();
+            connection.open();
         }
 
-        connection.enqueuePayload(payload);
+        connection.send(payload);
     }
 
 
@@ -140,6 +143,10 @@ public class TcpManager
 
     public void tick()
     {
-        activeConnections.values().forEach(TcpConnection::tick);
+        // Copia difensiva: dentro tick() le connessioni si possono chiudere da sole e rimuovere da activeConnections
+        for (TcpConnection connection : List.copyOf(activeConnections.values()))
+        {
+            connection.tick();
+        }
     }
 }

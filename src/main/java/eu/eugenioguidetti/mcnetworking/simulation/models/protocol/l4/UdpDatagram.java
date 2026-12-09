@@ -6,7 +6,7 @@ Cognome: Guidetti
 Data: 29/09/2026
  */
 
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
@@ -15,7 +15,7 @@ import java.util.Objects;
  *
  * @author Eugenio Guidetti
  */
-public record UdpDatagram(int sourcePort, int destPort, @NonNull NetworkPayload payload) implements TransportSegment
+public record UdpDatagram(int sourcePort, int destPort, @NonNull L7Payload payload) implements TransportSegment
 {
     public static final int UDP_HEADER_LENGTH = 8;
 

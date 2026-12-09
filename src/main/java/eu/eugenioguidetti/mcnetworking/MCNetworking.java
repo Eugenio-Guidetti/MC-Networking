@@ -14,6 +14,8 @@ import org.slf4j.LoggerFactory;
 TODO:
  --- Gameplay: ---
  - item "busta" per creare PDU custom
+ - Rivedere ricetta crafting
+ - Scambio connettori fisici interfacce
  .
  --- Funzionalità: ---
  - ServerBlockEntity (estende EndDeviceBlockEntity)
@@ -27,12 +29,12 @@ TODO:
  - ICMP: gestione PROTOCOL UNREACHABLE e PORT UNREACHABLE
  - routing
  - DNS
+ - DHCP
+ - HTTP
  .
  --- WebUI: ---
  - Disallineamento posizione verticale cli-input-row
- .
- --- Layer4: ---
- - TCP: Interfaccia TcpSocketListener per i job TCP
+ - Ricezione autocompletamenti su tutte le pagine aperte
  .
  */
 

@@ -13,6 +13,7 @@ import eu.eugenioguidetti.mcnetworking.terminal.command.interfaceConfig.Interfac
 import eu.eugenioguidetti.mcnetworking.terminal.command.ip.IpCommand;
 import eu.eugenioguidetti.mcnetworking.terminal.command.privExec.ConfigureTerminalCommand;
 import eu.eugenioguidetti.mcnetworking.terminal.command.show.ShowCommand;
+import eu.eugenioguidetti.mcnetworking.terminal.command.test.TestCommand;
 import eu.eugenioguidetti.mcnetworking.terminal.command.userExec.EnableCommand;
 
 /**

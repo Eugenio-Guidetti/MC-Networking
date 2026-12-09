@@ -11,9 +11,9 @@ import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.endDevices.EndDeviceL4Engine;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.Job;
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportSegment;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -91,7 +91,7 @@ public abstract class L4Job extends Job
     {
     }
 
-    protected void sendData(NetworkPayload payload, Ipv4Address destIp, int destPort)
+    protected void sendData(L7Payload payload, Ipv4Address destIp, int destPort)
     {
         l4Engine.sendPayload(payload, destIp, this.localPort, destPort, this.protocol);
     }
@@ -107,6 +107,7 @@ public abstract class L4Job extends Job
         }
         finally
         {
+            // Qua chiude anche tutte le eventuali connessioni TCP aperte
             l4Engine.unbindJobPorts(this);
             super.onTerminate();
         }

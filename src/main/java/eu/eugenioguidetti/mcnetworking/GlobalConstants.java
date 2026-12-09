@@ -48,5 +48,8 @@ public class GlobalConstants
     public static final int HTTP_PORT = 80;
 
 
+    public static final int L4_MSS = 64;
+
+
     public static final int WEBUI_PORT = 14567;
 }

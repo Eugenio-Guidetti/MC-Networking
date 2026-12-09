@@ -13,12 +13,12 @@ import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.L4Engine;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.L4Job;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.protocol.TcpManager;
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l3.IcmpPayload;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TcpSegment;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportSegment;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.UdpDatagram;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
@@ -127,17 +127,20 @@ public class EndDeviceL4Engine implements L4Engine
             if (entry.getValue().equals(job))
             {
                 PortKey key = entry.getKey();
-                iterator.remove();
 
                 if (key.protocol() == TransportProtocol.TCP)
                 {
                     tcpPortsToClose.add(key.port());
                 }
+
+                // Contrassegna la porta come chiusa
+                iterator.remove();
             }
         }
 
         if (!tcpPortsToClose.isEmpty())
         {
+            // Chiude la connessione
             tcpManager.closeConnectionsByLocalPorts(tcpPortsToClose);
         }
     }
@@ -179,7 +182,7 @@ public class EndDeviceL4Engine implements L4Engine
     }
 
     @Override
-    public void sendPayload(@NonNull NetworkPayload payload,
+    public void sendPayload(@NonNull L7Payload payload,
                             @NonNull Ipv4Address destIp,
                             int sourcePort,
                             int destPort,

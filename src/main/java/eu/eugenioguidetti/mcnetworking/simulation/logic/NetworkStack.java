@@ -18,6 +18,7 @@ import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l2.EthernetFra
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l3.Ipv4Packet;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportProtocol;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TransportSegment;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -160,7 +161,7 @@ public class NetworkStack
     }
 
 
-    public void sendL4Payload(NetworkPayload payload, Ipv4Address destIp, int sourcePort, int destPort, TransportProtocol protocol)
+    public void sendL7Payload(L7Payload payload, Ipv4Address destIp, int sourcePort, int destPort, TransportProtocol protocol)
     {
         if (l4Engine == null)
         {

@@ -6,7 +6,6 @@ Cognome: Guidetti
 Data: 12/06/2026
  */
 
-import eu.eugenioguidetti.mcnetworking.MCNetworking;
 import eu.eugenioguidetti.mcnetworking.block.entity.AbstractL3NetworkingBlockEntity;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.engines.AbstractL3Engine;
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
@@ -62,12 +61,13 @@ public class RoutingL3Engine extends AbstractL3Engine
         }
 
         // Hairpinning Il pacchetto deve uscire dall'interfaccia da cui è entrato
+        /*
         if (from.equals(route.nicName()))
         {
-            MCNetworking.LOGGER.info("Hairpinning. TTL: {}", packet.ttl());
-
-            //return;
+            // Non fare nulla
         }
+        */
+
 
         if (route.type().equals(RoutingTable.RouteType.L))
         {
@@ -115,10 +115,8 @@ public class RoutingL3Engine extends AbstractL3Engine
 
 
     @Override
-    protected void handleHigherLayerPayload(Ipv4Packet packet, String from)
+    protected void handleHigherLayerPayload(@NonNull Ipv4Packet packet, String from)
     {
-        //processChatMessage(packet, from);
-
         // TODO: I router scartano i messaggi applicativi, tranne SSH e Telnet, che verranno gestiti qui
 
         if ((packet.payload() instanceof TransportSegment segment))
