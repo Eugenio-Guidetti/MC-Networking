@@ -42,14 +42,16 @@
 
 			pre,
 			#cli-input-row {
+				font-family: Consolas, 'Courier New', Courier, monospace;
 				font-size: 14px;
-				line-height: 1.4;
+				line-height: 20px;
 			}
 
 			#cli-input-row {
 				display: flex;
 				align-items: center;
-				bottom: 8px;
+				height: 20px;
+				flex-shrink: 0;
 				width: 100%;
 				box-sizing: border-box;
 			}
@@ -62,9 +64,12 @@
 
 			#cli-input {
 				flex-grow: 1;
+				height: 20px;
 				background: transparent;
 				border: none;
 				outline: none;
+				appearance: none;
+				-webkit-appearance: none;
 				font-family: inherit;
 				font-size: inherit;
 				line-height: inherit;

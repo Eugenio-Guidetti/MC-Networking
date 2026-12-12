@@ -57,7 +57,7 @@ public class CliStreamManager
     }
 
     /**
-     * Invia a tutti i browser connessi il nuovo contenuto della CLI.
+     * Invia a tutti i browser connessi alla posizione {@code payload.globalPos()} il nuovo contenuto della CLI.
      */
     public static void broadcastCliHistory(@NonNull TerminalOutputS2CPayload payload)
     {
@@ -82,28 +82,34 @@ public class CliStreamManager
 
 
         List<BlockingQueue<String>> list = SUBSCRIBERS.get(pos);
-        if (list != null)
+        if (list == null)
         {
-            for (BlockingQueue<String> queue : list)
-            {
-                queue.offer("data: " + jsonPayload + "\n\n");
-            }
+            return;
+        }
+
+        for (BlockingQueue<String> queue : list)
+        {
+            queue.offer("data: " + jsonPayload + "\n\n");
         }
     }
 
     /**
-     * Invia a tutti i browser connessi il comando completato
+     * Invia a tutti i browser connessi alla posizione {@code payload.pos()} il comando completato
      */
     public static void broadcastCompletion(@NonNull CommandCompletionS2CPayload payload)
     {
+        GlobalPos pos = payload.pos();
         String sseMessage = "event: completion\ndata: " + payload.autocompleted() + "\n\n";
 
-        for (List<BlockingQueue<String>> list : SUBSCRIBERS.values())
+        List<BlockingQueue<String>> list = SUBSCRIBERS.get(pos);
+        if (list == null)
         {
-            for (BlockingQueue<String> queue : list)
-            {
-                queue.offer(sseMessage);
-            }
+            return;
+        }
+
+        for (BlockingQueue<String> queue : list)
+        {
+            queue.offer(sseMessage);
         }
     }
 }
