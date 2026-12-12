@@ -7,6 +7,7 @@ Data: 23/08/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.MCNetworking;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -18,7 +19,7 @@ import org.jspecify.annotations.NonNull;
  *
  * @author Eugenio Guidetti
  */
-public record CommandCompletionS2CPayload(String autocompleted) implements CustomPacketPayload
+public record CommandCompletionS2CPayload(String autocompleted, GlobalPos pos) implements CustomPacketPayload
 {
     public static final CustomPacketPayload.Type<CommandCompletionS2CPayload> TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(
             MCNetworking.MOD_ID,
@@ -26,6 +27,8 @@ public record CommandCompletionS2CPayload(String autocompleted) implements Custo
 
     public static final StreamCodec<RegistryFriendlyByteBuf, CommandCompletionS2CPayload> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8,
                                                                                                                         CommandCompletionS2CPayload::autocompleted,
+                                                                                                                        GlobalPos.STREAM_CODEC,
+                                                                                                                        CommandCompletionS2CPayload::pos,
                                                                                                                         CommandCompletionS2CPayload::new);
 
     @Override
