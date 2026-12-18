@@ -7,10 +7,7 @@ Data: 25/05/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.MCNetworking;
-import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
-import eu.eugenioguidetti.mcnetworking.block.entity.HubBlockEntity;
-import eu.eugenioguidetti.mcnetworking.block.entity.RouterBlockEntity;
-import eu.eugenioguidetti.mcnetworking.block.entity.SwitchBlockEntity;
+import eu.eugenioguidetti.mcnetworking.block.entity.*;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.jspecify.annotations.NonNull;
 
 /**
  *
@@ -28,6 +26,10 @@ public class ModBlockEntities
     public static final BlockEntityType<HostBlockEntity> HOST_BLOCK_ENTITY = registerBlockEntity("host_block",
                                                                                                  HostBlockEntity::new,
                                                                                                  ModBlocks.HOST_BLOCK);
+
+    public static final BlockEntityType<ServerBlockEntity> SERVER_BLOCK_ENTITY = registerBlockEntity("server_block",
+                                                                                                     ServerBlockEntity::new,
+                                                                                                     ModBlocks.SERVER_BLOCK);
 
     public static final BlockEntityType<HubBlockEntity> HUB_BLOCK_ENTITY = registerBlockEntity("hub_block",
                                                                                                HubBlockEntity::new,
@@ -41,9 +43,10 @@ public class ModBlockEntities
                                                                                                      RouterBlockEntity::new,
                                                                                                      ModBlocks.ROUTER_BLOCK);
 
-    private static <T extends BlockEntity> BlockEntityType<T> registerBlockEntity(String name,
-                                                                                  FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory,
-                                                                                  Block... blocks)
+
+    private static <T extends BlockEntity> @NonNull BlockEntityType<T> registerBlockEntity(String name,
+                                                                                           FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory,
+                                                                                           Block... blocks)
     {
         return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
                                  Identifier.fromNamespaceAndPath(MCNetworking.MOD_ID, name),

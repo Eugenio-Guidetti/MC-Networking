@@ -7,7 +7,7 @@ Data: 09/12/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.TestClientL4Job;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l7.TestHttpClient;
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.command.TerminalCommand;
@@ -40,7 +40,7 @@ public class TestClientCommand implements TerminalCommand
             }
         }
 
-        session.getDevice().startJob(new TestClientL4Job(l4netEntity, ipServer, porta), true);
+        session.getDevice().startJob(new TestHttpClient(l4netEntity, ipServer, porta), true);
     }
 
     @Override

@@ -40,6 +40,7 @@ public class ModCreativeModeTabs
                                                                                      (parameters, output) ->
                                                                                      {
                                                                                          output.accept(ModBlocks.HOST_BLOCK);
+                                                                                         output.accept(ModBlocks.SERVER_BLOCK);
                                                                                      });
 
     public static final CreativeModeTab NETWORK_DEVICES_TAB = registerModCreativeModeTab("network_devices",

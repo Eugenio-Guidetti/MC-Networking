@@ -7,11 +7,13 @@ Data: 25/05/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
+import eu.eugenioguidetti.mcnetworking.block.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -48,10 +50,15 @@ public class HostBlock extends NetworkingBlock
         return this.defaultBlockState().setValue(HORIZONTAL_FACING, context.getHorizontalDirection().getOpposite());
     }
 
+    protected BlockEntityType<? extends HostBlockEntity> getBlockEntityType()
+    {
+        return ModBlockEntities.HOST_BLOCK_ENTITY;
+    }
+
     @Nullable
     @Override
     public BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state)
     {
-        return new HostBlockEntity(pos, state);
+        return getBlockEntityType().create(pos, state);
     }
 }

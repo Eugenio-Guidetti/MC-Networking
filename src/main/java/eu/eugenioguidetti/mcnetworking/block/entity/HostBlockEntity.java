@@ -18,6 +18,7 @@ import eu.eugenioguidetti.mcnetworking.simulation.models.cables.ConnectorType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -39,8 +40,17 @@ public class HostBlockEntity extends AbstractL3NetworkingBlockEntity
 
     public HostBlockEntity(BlockPos pos, BlockState state)
     {
-        super(ModBlockEntities.HOST_BLOCK_ENTITY, pos, state);
+        this(ModBlockEntities.HOST_BLOCK_ENTITY, pos, state);
+    }
 
+    protected HostBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state)
+    {
+        super(type, pos, state);
+        initialize(pos, state);
+    }
+
+    protected void initialize(BlockPos pos, @NonNull BlockState state)
+    {
         this.stack.setL2Engine(l2Engine);
         this.stack.setL3Engine(l3Engine);
         this.stack.setL4Engine(l4Engine);
