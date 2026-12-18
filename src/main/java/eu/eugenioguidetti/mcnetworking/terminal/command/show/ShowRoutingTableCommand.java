@@ -14,8 +14,6 @@ import eu.eugenioguidetti.mcnetworking.terminal.command.TerminalCommand;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 
-import java.util.List;
-
 /**
  *
  * @author Eugenio Guidetti
@@ -27,33 +25,12 @@ public class ShowRoutingTableCommand implements TerminalCommand
     {
         RoutingTable routingTable = null;
 
-        if (session.getDevice() instanceof RouterBlockEntity router)
+        if (!(session.getDevice() instanceof RouterBlockEntity router))
         {
-            routingTable = router.getRoutingTable();
-        }
-
-        if (routingTable == null)
-        {
-            throw new IllegalStateException(Component.translatable("mcnetworking.cli.command.show.routing_table.missing").getString());
-        }
-
-        List<RoutingTable.Route> routes = routingTable.getRoutes();
-
-        if (routes == null || routes.isEmpty())
-        {
-            session.sendOutput(Component.translatable("mcnetworking.cli.command.show.routing_table.empty").getString());
             return;
         }
 
-        StringBuilder sb = new StringBuilder();
-
-        for (var route : routes)
-        {
-            sb.append(String.format(Component.translatable("mcnetworking.cli.command.show.routing_table.row_format").getString(), route));
-        }
-
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.show.routing_table.output_format").getString(),
-                                         sb));
+        session.sendOutput(router.getRoutingTableString());
     }
 
     @Override

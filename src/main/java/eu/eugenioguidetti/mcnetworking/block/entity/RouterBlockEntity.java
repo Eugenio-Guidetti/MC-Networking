@@ -15,6 +15,7 @@ import eu.eugenioguidetti.mcnetworking.simulation.models.adress.MacAddress;
 import eu.eugenioguidetti.mcnetworking.simulation.models.cables.ConnectorType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -51,6 +52,38 @@ public class RouterBlockEntity extends AbstractL3NetworkingBlockEntity
     public RoutingTable getRoutingTable()
     {
         return this.l3Engine.getRoutingTable();
+    }
+
+
+    public String getRoutingTableString()
+    {
+        RoutingTable routingTable = this.getRoutingTable();
+        List<RoutingTable.Route> routes = routingTable.getRoutes();
+
+        if (routes == null || routes.isEmpty())
+        {
+            return Component.translatable("mcnetworking.cli.command.show.routing_table.empty").getString();
+        }
+
+        StringBuilder sb = new StringBuilder(Component
+                                                     .translatable("mcnetworking.cli.command.show.routing_table.output_format")
+                                                     .getString());
+
+        for (var route : routes)
+        {
+            sb.append(" ");
+            sb.append(route.toString());
+            sb.append("\n");
+        }
+
+        return sb.toString();
+    }
+
+
+    @Override
+    public String getBlockInfo()
+    {
+        return super.getBlockInfo() + getRoutingTableString();
     }
 
 

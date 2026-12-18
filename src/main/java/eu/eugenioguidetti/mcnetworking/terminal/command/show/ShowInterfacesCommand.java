@@ -35,29 +35,8 @@ public class ShowInterfacesCommand implements TerminalCommand
         for (NetworkInterface nic : nics)
         {
             sb.append(" ");
-
-            sb.append(nic.getName());
-
-            if (nic.getDirection() != null)
-            {
-                sb.append(":");
-                sb.append(nic.getDirection().getName());
-            }
-
-            sb.append(" ");
-
-            if (nic.isLoopback())
-            {
-                sb.append(Component.translatable("mcnetworking.cli.command.show.interfaces.loopback").getString());
-            }
-            else if (nic.isConnected())
-            {
-                sb.append(Component.translatable("mcnetworking.cli.command.show.interfaces.connected").getString());
-            }
-            else
-            {
-                sb.append(Component.translatable("mcnetworking.cli.command.show.interfaces.not_connected").getString());
-            }
+            sb.append(nic.toString());
+            sb.append("\n");
         }
 
         session.sendOutput(sb.toString());

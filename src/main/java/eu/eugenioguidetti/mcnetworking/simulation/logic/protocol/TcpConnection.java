@@ -344,8 +344,6 @@ public class TcpConnection
         {
             boolean isLast = (i == fragments.size() - 1);
             sendQueue.offer(new OutgoingFragment(fragments.get(i), isLast));
-
-            MCNetworking.LOGGER.info(fragments.get(i).toString());
         }
 
         flushSendQueue();

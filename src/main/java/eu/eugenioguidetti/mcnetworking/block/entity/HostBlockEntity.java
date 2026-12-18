@@ -67,6 +67,12 @@ public class HostBlockEntity extends AbstractL3NetworkingBlockEntity
         l3Engine.setDefaultGateway(dg);
     }
 
+    @Override
+    public String getBlockInfo()
+    {
+        return super.getBlockInfo() + "\tDefault gateway: " + this.l3Engine.getDefaultGateway() + "\n";
+    }
+
 
     /**
      * @return L'indirizzo IPv4 dell'unica interfaccia (eth0) attiva

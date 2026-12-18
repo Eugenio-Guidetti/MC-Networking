@@ -22,6 +22,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -272,6 +273,44 @@ public abstract class NetworkingBlockEntity extends BlockEntity implements Netwo
     {
         return Optional.ofNullable(activeJobs.get(foregroundJobId));
     }
+
+
+    public Set<BlockPos> getConnectedDevicesPos()
+    {
+        Set<BlockPos> vicini = new HashSet<>();
+
+        for (NetworkInterface nic : this.getNics().values())
+        {
+            if (!nic.isConnected())
+            {
+                continue;
+            }
+
+            vicini.add(nic.getPhysicalConnectionData().connectedTargetPos());
+        }
+
+        return vicini;
+    }
+
+
+    public String getBlockInfo()
+    {
+        StringBuilder output = new StringBuilder(this.toString());
+
+        output.append("\n\t");
+        output.append(Component.translatable("mcnetworking.cli.command.show.interfaces.output").getString());
+
+        for (NetworkInterface nic : this.getNics().values())
+        {
+            output.append("\n\t - ");
+            output.append(nic.toString());
+        }
+
+        output.append("\n");
+
+        return output.toString();
+    }
+
 
     // --- Metodi minecraft ---
 

@@ -48,6 +48,7 @@ public class ModItalianLangProvider extends FabricLanguageProvider
         translationBuilder.add("mcnetworking.cable.link_started_format", "Collegamento %s iniziato in %s");
         translationBuilder.add("mcnetworking.cable.link_ended_format", "Dispositivi collegati con %s");
 
+
         // --- Item tooltips ---
         translationBuilder.add("tooltip.mcnetworking.cable", "§7§nClick destro§r§7 per selezionare la prima interfaccia");
         translationBuilder.add("tooltip.mcnetworking.cable.pending_connection",
@@ -56,13 +57,23 @@ public class ModItalianLangProvider extends FabricLanguageProvider
                                "§7§nShift-Click destro§r§7 per annullare la connessione");
         translationBuilder.add("tooltip.mcnetworking.cable.pending_connection.first_interface", "§7Prima interfaccia in §o%s, faccia: %s");
 
+
         // --- Blocks ---
         //translationBuilder.add(ModBlocks., "Nome blocco");
+
 
         // --- Creative mode tabs ---
         translationBuilder.add("itemGroup." + MCNetworking.MOD_ID + ".cables", "MCNetworking: Cavi");
         translationBuilder.add("itemGroup." + MCNetworking.MOD_ID + ".end_devices", "MCNetworking: Dispositivi Finali");
         translationBuilder.add("itemGroup." + MCNetworking.MOD_ID + ".network_devices", "MCNetworking: Dispositivi di Rete");
+
+
+        // --- Comandi ---
+        translationBuilder.add("mcnetworking.command.exporttopology.title", "Topologia di rete:\n");
+        translationBuilder.add("mcnetworking.command.exporttopology.success", "Topologia esportata come %s");
+        translationBuilder.add("mcnetworking.command.exporttopology.invalid_block_format",
+                               "Il blocco in posizione %s non è un NetworkingBlockEntity");
+
 
         // --- UI ---
         translationBuilder.add("ui." + MCNetworking.MOD_ID + ".open_in_webui", "Apri nella WebUI");
@@ -138,15 +149,13 @@ public class ModItalianLangProvider extends FabricLanguageProvider
         translationBuilder.add("mcnetworking.cli.command.show.switching_table.output_format", "Switching table:\n%s");
         translationBuilder.add("mcnetworking.cli.command.show.switching_table.row_format", " %s -> %s\n");
 
-        translationBuilder.add("mcnetworking.cli.command.show.routing_table.missing", "Routing table mancante\n");
         translationBuilder.add("mcnetworking.cli.command.show.routing_table.empty", "La routing table è vuota\n");
-        translationBuilder.add("mcnetworking.cli.command.show.routing_table.output_format", "Routing table:\n%s");
-        translationBuilder.add("mcnetworking.cli.command.show.routing_table.row_format", " %s\n");
+        translationBuilder.add("mcnetworking.cli.command.show.routing_table.output_format", "Routing table:\n");
 
-        translationBuilder.add("mcnetworking.cli.command.show.interfaces.output", "Interfacce:\n");
-        translationBuilder.add("mcnetworking.cli.command.show.interfaces.connected", "(connessa)\n");
-        translationBuilder.add("mcnetworking.cli.command.show.interfaces.not_connected", "(non connessa)\n");
-        translationBuilder.add("mcnetworking.cli.command.show.interfaces.loopback", "(loopback)\n");
+        translationBuilder.add("mcnetworking.cli.command.show.interfaces.output", "Interfacce:");
+        translationBuilder.add("mcnetworking.cli.command.show.interfaces.connected", "connessa a:");
+        translationBuilder.add("mcnetworking.cli.command.show.interfaces.not_connected", "(non connessa)");
+        translationBuilder.add("mcnetworking.cli.command.show.interfaces.loopback", "(loopback)");
 
         translationBuilder.add("mcnetworking.cli.command.show.jobs.output", "Job in esecuzione:\n");
 

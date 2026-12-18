@@ -17,6 +17,7 @@ import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l2.EthernetFra
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.Level;
@@ -378,5 +379,39 @@ public class NetworkInterface
     public int hashCode()
     {
         return Objects.hash(getMacAddress(), getPos(), getDirection());
+    }
+
+    @Override
+    public String toString()
+    {
+        StringBuilder output = new StringBuilder(this.name);
+        if (!this.isLoopback())
+        {
+            output.append(":");
+            output.append(this.direction);
+        }
+        output.append("   MAC: ");
+        output.append(this.macAddress.toString());
+        output.append("   IP: ");
+        output.append(this.ipAddress.toString());
+        output.append("   ");
+
+        if (this.isLoopback())
+        {
+            output.append(Component.translatable("mcnetworking.cli.command.show.interfaces.loopback").getString());
+        }
+        else if (!this.isConnected())
+        {
+            output.append(Component.translatable("mcnetworking.cli.command.show.interfaces.not_connected").getString());
+        }
+        else
+        {
+            output.append(Component.translatable("mcnetworking.cli.command.show.interfaces.connected").getString());
+            output.append(this.physicalConnectionData.connectedTargetPos.toShortString());
+            output.append(": ");
+            output.append(this.physicalConnectionData.connectedTargetName);
+        }
+
+        return output.toString();
     }
 }
