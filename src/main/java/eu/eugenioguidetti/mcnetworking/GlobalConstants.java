@@ -51,5 +51,8 @@ public class GlobalConstants
     public static final int L4_MSS = 64;
 
 
+    public static final String httpVersion = "HTTP/1.0";
+    
+
     public static final int WEBUI_PORT = 14567;
 }

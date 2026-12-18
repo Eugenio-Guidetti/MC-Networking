@@ -14,7 +14,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -24,7 +23,8 @@ import java.util.Optional;
  */
 public abstract class AbstractL3NetworkingBlockEntity extends NetworkingBlockEntity
 {
-    private int arpManagerJobId = -1;
+    private boolean demoniAvviati = false;
+    private int arpManagerJobId;
     protected final IcmpManager icmpManager;
 
     public AbstractL3NetworkingBlockEntity(BlockEntityType<?> type, BlockPos worldPosition, BlockState blockState)
@@ -34,23 +34,20 @@ public abstract class AbstractL3NetworkingBlockEntity extends NetworkingBlockEnt
         this.icmpManager = new IcmpManager(this);
     }
 
+
     @Override
-    public void setLevel(@NonNull Level level)
+    public void tickServer(Level level)
     {
-        // Avvio i demoni, solo lato server, solo dopo che il mondo è stato inizializzato
+        // Avvio dei demoni, solo lato server (MC), solo dopo che il mondo è stato inizializzato
 
-        super.setLevel(level);
+        super.tickServer(level);
 
-        if (level.isClientSide())
+        if (!demoniAvviati)
         {
-            return;
-        }
-
-        TerminalCache.getOrCreateSession(this);
-
-        if (getArpManager().isEmpty())
-        {
+            TerminalCache.getOrCreateSession(this);
             startArpManager();
+
+            demoniAvviati = true;
         }
     }
 

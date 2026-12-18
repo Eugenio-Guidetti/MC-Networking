@@ -149,13 +149,15 @@ public class ModEnglishLangProvider extends FabricLanguageProvider
         translationBuilder.add("mcnetworking.cli.command.show.switching_table.output_format", "Switching table:\n%s");
         translationBuilder.add("mcnetworking.cli.command.show.switching_table.row_format", " %s -> %s\n");
 
+        translationBuilder.add("mcnetworking.cli.command.show.routing_table.missing", "Missing routing table\n");
         translationBuilder.add("mcnetworking.cli.command.show.routing_table.empty", "Routing table is empty\n");
-        translationBuilder.add("mcnetworking.cli.command.show.routing_table.output_format", "Routing table:\n");
+        translationBuilder.add("mcnetworking.cli.command.show.routing_table.output_format", "Routing table:\n%s");
+        translationBuilder.add("mcnetworking.cli.command.show.routing_table.row_format", " %s\n");
 
-        translationBuilder.add("mcnetworking.cli.command.show.interfaces.output", "Interfaces:");
-        translationBuilder.add("mcnetworking.cli.command.show.interfaces.connected", "connected to:");
-        translationBuilder.add("mcnetworking.cli.command.show.interfaces.not_connected", "(not connected)");
-        translationBuilder.add("mcnetworking.cli.command.show.interfaces.loopback", "(loopback)");
+        translationBuilder.add("mcnetworking.cli.command.show.interfaces.output", "Interfaces:\n");
+        translationBuilder.add("mcnetworking.cli.command.show.interfaces.connected", "(connected)\n");
+        translationBuilder.add("mcnetworking.cli.command.show.interfaces.not_connected", "(not connected)\n");
+        translationBuilder.add("mcnetworking.cli.command.show.interfaces.loopback", "(loopback)\n");
 
         translationBuilder.add("mcnetworking.cli.command.show.jobs.output", "Running jobs:\n");
 

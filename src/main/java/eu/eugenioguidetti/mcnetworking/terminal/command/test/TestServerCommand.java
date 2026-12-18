@@ -7,7 +7,7 @@ Data: 09/12/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.TestServerL4Job;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l7.TestHttpServer;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.command.TerminalCommand;
 import org.jspecify.annotations.NonNull;
@@ -38,7 +38,7 @@ public class TestServerCommand implements TerminalCommand
             porta = 80;
         }
 
-        session.getDevice().startJob(new TestServerL4Job(l4netEntity, porta), false);
+        session.getDevice().startJob(new TestHttpServer(l4netEntity, porta), false);
     }
 
     @Override

@@ -1,4 +1,4 @@
-package eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4;
+package eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l7;
 
 /*
 Nome: Eugenio
@@ -7,10 +7,12 @@ Data: 17/08/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.TcpL4Job;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.protocol.TcpConnection;
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.ApplicationPayload;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpReply;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpRequest;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jspecify.annotations.NonNull;
 
@@ -18,14 +20,14 @@ import org.jspecify.annotations.NonNull;
  *
  * @author Eugenio Guidetti
  */
-public class TestClientL4Job extends TcpL4Job
+public class TestHttpClient extends TcpL4Job
 {
     private boolean ricevuto = false;
 
     private final int destPort;
     private final Ipv4Address ipServer;
 
-    public TestClientL4Job(HostBlockEntity netEntity, Ipv4Address ipServer, int destPort)
+    public TestHttpClient(HostBlockEntity netEntity, Ipv4Address ipServer, int destPort)
     {
         super(netEntity);
 
@@ -38,17 +40,22 @@ public class TestClientL4Job extends TcpL4Job
     {
         super.onL4Start();
 
-        session.updateOutput();
+        L7Payload request = HttpRequest.builder(HttpRequest.HttpMethod.GET, "/").build();
 
-        L7Payload payload = new ApplicationPayload("MESSAGGIO");
-
-        sendData(payload, ipServer, destPort);
+        sendData(request, ipServer, destPort);
     }
 
     @Override
     public void handlePayload(@NonNull NetworkPayload payload, @NonNull TcpConnection connection)
     {
-        session.sendOutput(payload + "\n");
+        if (!(payload instanceof HttpReply reply))
+        {
+            session.sendOutput("Ricevuto payload non valido: " + payload + "\n");
+            connection.close();
+            return;
+        }
+
+        session.sendOutput(reply + "\n");
 
         ricevuto = true;
 

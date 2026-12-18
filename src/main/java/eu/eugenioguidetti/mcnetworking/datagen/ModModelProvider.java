@@ -31,6 +31,7 @@ public class ModModelProvider extends FabricModelProvider
     public void generateBlockStateModels(@NonNull BlockModelGenerators blockModelGenerators)
     {
         blockModelGenerators.createHorizontallyRotatedBlock(ModBlocks.HOST_BLOCK, TexturedModel.ORIENTABLE);
+        blockModelGenerators.createHorizontallyRotatedBlock(ModBlocks.SERVER_BLOCK, TexturedModel.ORIENTABLE);
 
         blockModelGenerators.createTrivialBlock(ModBlocks.HUB_BLOCK, TexturedModel.CUBE_BOTTOM_TOP);
         blockModelGenerators.createTrivialBlock(ModBlocks.SWITCH_BLOCK, TexturedModel.CUBE_BOTTOM_TOP);
@@ -48,6 +49,7 @@ public class ModModelProvider extends FabricModelProvider
 
         // Texture 2D per gli item dei NetworkingBlockEntity
         itemModelGenerators.generateFlatItem(ModBlocks.HOST_BLOCK.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModBlocks.SERVER_BLOCK.asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModBlocks.HUB_BLOCK.asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModBlocks.SWITCH_BLOCK.asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModBlocks.ROUTER_BLOCK.asItem(), ModelTemplates.FLAT_ITEM);

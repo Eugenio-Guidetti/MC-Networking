@@ -1,4 +1,4 @@
-package eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4;
+package eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l7;
 
 /*
 Nome: Eugenio
@@ -7,11 +7,13 @@ Data: 03/10/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.entity.HostBlockEntity;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l4.TcpL4Job;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.protocol.TcpConnection;
 import eu.eugenioguidetti.mcnetworking.simulation.models.adress.Ipv4Address;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l4.TcpConnectionKey;
-import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.ApplicationPayload;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpReply;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpRequest;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
 import org.jspecify.annotations.NonNull;
 
@@ -19,9 +21,9 @@ import org.jspecify.annotations.NonNull;
  *
  * @author Eugenio Guidetti
  */
-public class TestServerL4Job extends TcpL4Job
+public class TestHttpServer extends TcpL4Job
 {
-    public TestServerL4Job(@NonNull HostBlockEntity l4netEntity, int port)
+    public TestHttpServer(@NonNull HostBlockEntity l4netEntity, int port)
     {
         super(l4netEntity, port);
     }
@@ -45,9 +47,16 @@ public class TestServerL4Job extends TcpL4Job
     {
         TcpConnectionKey connectionKey = connection.getConnectionKey();
 
-        session.sendOutput("Rispondo a: " + payload.getDisplayString() + "\n");
+        if (!(payload instanceof HttpRequest request))
+        {
+            session.sendOutput("Ricevuto payload non valido: " + payload + "\n");
+            connection.close();
+            return;
+        }
 
-        L7Payload reply = new ApplicationPayload("RISPOSTA a: " + payload.getDisplayString());
+        session.sendOutput("Rispondo a: " + request.getDisplayString() + "\n");
+
+        L7Payload reply = HttpReply.builder(200, "OK").body("Risposta alla richiesta: \n" + request.getDisplayString()).build();
         Ipv4Address destIp = connectionKey.remoteIp();
         int destPort = connectionKey.remotePort();
 
@@ -59,6 +68,7 @@ public class TestServerL4Job extends TcpL4Job
     public void onTcpConnectionClosed(@NonNull TcpConnection connection)
     {
         session.sendOutput("Client disconnesso: " + connection.getConnectionKey() + "\n");
+        connection.close();
     }
 
     @Override

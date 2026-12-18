@@ -105,6 +105,8 @@ public abstract class Job
             this.session = TerminalCache.getOrCreateSession(this.netEntity).session();
         }
 
+        session.updateOutput();
+
         onStart();
     }
 
