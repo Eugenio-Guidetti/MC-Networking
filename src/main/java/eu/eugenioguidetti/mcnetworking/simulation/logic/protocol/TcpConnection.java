@@ -66,6 +66,8 @@ public class TcpConnection
     private final TcpConnectionKey connectionKey;
 
     private State state = State.CLOSED;
+
+    private boolean ackPending = false;
     private boolean finPending = false;
 
     // Contatori di sequenza e acknowledge
@@ -81,8 +83,9 @@ public class TcpConnection
     private final Queue<L7Fragment> receiveBuffer = new ArrayDeque<>();
 
     // Timer per ritrasmissioni e timeout
-    private static final int RETRANSMISSION_TIMEOUT = 2 * 20; // 2 secondi
-    private static final int TIME_WAIT_TICKS = 2 * 20; // 2 secondi
+    private static final int RETRANSMISSION_TIMEOUT = 5 * 20; // 5 secondi
+    private static final int MAX_RETRANSMISSION_TIMEOUT = 20 * 20; // 20 secondi (tetto backoff)
+    private static final int TIME_WAIT_TICKS = 5 * 20; // 5 secondi
     private static final int MAX_RETRIES = 5;
     private int closingTimeout = TIME_WAIT_TICKS;
 
@@ -149,7 +152,15 @@ public class TcpConnection
 
             case SYN_RECEIVED ->
             {
-                if (segment.flags().contains(TcpFlag.ACK) && !segment
+                if (segment.flags().equals(EnumSet.of(TcpFlag.SYN)) && segment.sequenceNumber() + 1 == this.ack)
+                {
+                    // SYN+ACK perso
+                    if (!unackedQueue.isEmpty())
+                    {
+                        retransmitSegment(unackedQueue.peek());
+                    }
+                }
+                else if (segment.flags().contains(TcpFlag.ACK) && !segment
                         .flags()
                         .contains(TcpFlag.SYN) && segment.ackNumber() == this.seq && segment.sequenceNumber() == this.ack)
                 {
@@ -178,28 +189,18 @@ public class TcpConnection
                     ackReceived = this.sndUna == this.seq;
                 }
 
-                boolean hasFin = segment.flags().contains(TcpFlag.FIN);
-                int expectedFinSeq = segment.sequenceNumber() + (segment.payload() != null ? segment.payload().getSizeInBytes() : 0);
-
-                if (segment.payload() != null)
+                if (processDataAndCheckFin(segment))
                 {
-                    processIncomingData(segment, hasFin);
-                }
-
-                if (hasFin && expectedFinSeq == this.ack)
-                {
-                    this.ack++;
-                    sendFlags(EnumSet.of(TcpFlag.ACK));
                     if (ackReceived)
                     {
-                        state = State.TIME_WAIT;
+                        enterTimeWait();
                     }
                     else
                     {
                         state = State.CLOSING;
                     }
                 }
-                else if (ackReceived)
+                else if (ackReceived && state == State.FIN_WAIT_1)
                 {
                     state = State.FIN_WAIT_2;
                 }
@@ -207,19 +208,22 @@ public class TcpConnection
 
             case FIN_WAIT_2 ->
             {
-                boolean hasFin = segment.flags().contains(TcpFlag.FIN);
-                int expectedFinSeq = segment.sequenceNumber() + (segment.payload() != null ? segment.payload().getSizeInBytes() : 0);
-
-                if (segment.payload() != null)
+                if (processDataAndCheckFin(segment))
                 {
-                    processIncomingData(segment, hasFin);
+                    enterTimeWait();
+                }
+            }
+
+            case CLOSE_WAIT ->
+            {
+                if (segment.flags().contains(TcpFlag.ACK))
+                {
+                    processIncomingAck(segment.ackNumber());
                 }
 
-                if (hasFin && expectedFinSeq == this.ack)
+                if (isDuplicateFin(segment))
                 {
-                    this.ack++;
                     sendFlags(EnumSet.of(TcpFlag.ACK));
-                    state = State.TIME_WAIT;
                 }
             }
 
@@ -230,8 +234,13 @@ public class TcpConnection
                     processIncomingAck(segment.ackNumber());
                     if (this.sndUna == this.seq)
                     {
-                        state = State.TIME_WAIT;
+                        enterTimeWait();
                     }
+                }
+
+                if (isDuplicateFin(segment))
+                {
+                    sendFlags(EnumSet.of(TcpFlag.ACK));
                 }
             }
 
@@ -243,13 +252,19 @@ public class TcpConnection
                     if (this.sndUna == this.seq)
                     {
                         setClosed();
+                        return;
                     }
+                }
+
+                if (isDuplicateFin(segment))
+                {
+                    sendFlags(EnumSet.of(TcpFlag.ACK));
                 }
             }
 
             case TIME_WAIT ->
             {
-                if (segment.flags().contains(TcpFlag.FIN))
+                if (isDuplicateFin(segment))
                 {
                     sendFlags(EnumSet.of(TcpFlag.ACK));
                     closingTimeout = TIME_WAIT_TICKS;
@@ -261,28 +276,67 @@ public class TcpConnection
 
     private void handleEstablished(@NonNull TcpSegment segment)
     {
+        if (segment.flags().contains(TcpFlag.SYN) && segment.flags().contains(TcpFlag.ACK) && segment.sequenceNumber() + 1 == this.ack)
+        {
+            // 3° ACK handshake perso
+            sendFlags(EnumSet.of(TcpFlag.ACK));
+            return;
+        }
+
         if (segment.flags().contains(TcpFlag.ACK))
         {
             processIncomingAck(segment.ackNumber());
         }
 
+        if (processDataAndCheckFin(segment))
+        {
+            if (state == State.ESTABLISHED)
+            {
+                state = State.CLOSE_WAIT;
+
+                // Notifica al job locale che il peer remoto ha chiuso la connessione
+                sendTcpConnectionEventToJob(tcpL4Job -> tcpL4Job.onTcpPeerClosed(this));
+            }
+            else if (state == State.FIN_WAIT_1)
+            {
+                state = State.CLOSING;
+            }
+        }
+    }
+
+    /**
+     * Se il segmento contiene un FIN valido in ordine FIN: incrementa this.ack, invia l'ACK finale e restituisce true.
+     */
+    private boolean processDataAndCheckFin(@NonNull TcpSegment segment)
+    {
         boolean hasFin = segment.flags().contains(TcpFlag.FIN);
-        int expectedFinSeq = segment.sequenceNumber() + (segment.payload() != null ? segment.payload().getSizeInBytes() : 0);
+        int payloadSize = (segment.payload() != null) ? segment.payload().getSizeInBytes() : 0;
+        int expectedFinSeq = segment.sequenceNumber() + payloadSize;
 
         if (segment.payload() != null)
         {
             processIncomingData(segment, hasFin);
         }
 
+        if (state == State.CLOSED)
+        {
+            return false;
+        }
+
         if (hasFin && expectedFinSeq == this.ack)
         {
             this.ack++;
             sendFlags(EnumSet.of(TcpFlag.ACK));
-            state = State.CLOSE_WAIT;
-
-            // Notifica al job locale che il peer remoto ha chiuso la connessione
-            sendTcpConnectionEventToJob(tcpL4Job -> tcpL4Job.onTcpConnectionClosed(this));
+            return true;
         }
+
+        return false;
+    }
+
+    private boolean isDuplicateFin(@NonNull TcpSegment segment)
+    {
+        int payloadSize = (segment.payload() != null) ? segment.payload().getSizeInBytes() : 0;
+        return segment.flags().contains(TcpFlag.FIN) && (segment.sequenceNumber() + payloadSize) < this.ack;
     }
 
     private void processIncomingAck(int incomingAck)
@@ -319,17 +373,19 @@ public class TcpConnection
             this.ack += fragment.getSizeInBytes();
             receiveBuffer.offer(fragment);
 
+            ackPending = !suppressAck;
+
             if (segment.flags().contains(TcpFlag.PSH))
             {
                 handleIncomingPayload();
             }
 
-            if (!suppressAck)
+            if (ackPending && state != State.CLOSED)
             {
                 sendFlags(EnumSet.of(TcpFlag.ACK));
             }
         }
-        else if (segment.sequenceNumber() < this.ack)
+        else
         {
             MCNetworking.LOGGER.warn("Ricevuto messaggio duplicato o fuori ordine");
 
@@ -339,6 +395,12 @@ public class TcpConnection
 
     public void send(@NonNull L7Payload payload)
     {
+        if (finPending || (state != State.SYN_SENT && state != State.SYN_RECEIVED && state != State.ESTABLISHED && state != State.CLOSE_WAIT))
+        {
+            MCNetworking.LOGGER.warn("Impossibile inviare dati nello stato {} (finPending={})", state, finPending);
+            return;
+        }
+
         List<L7Fragment> fragments = payload.fragment(GlobalConstants.L4_MSS);
         for (int i = 0; i < fragments.size(); i++)
         {
@@ -373,6 +435,7 @@ public class TcpConnection
                                                 outgoing.fragment());
 
             this.seq += outgoing.fragment().getSizeInBytes();
+            ackPending = false;
             unackedQueue.offer(new UnackedSegment(segment, this.seq));
             l4Engine.sendSegment(segment, connectionKey.remoteIp());
         }
@@ -391,14 +454,52 @@ public class TcpConnection
         TcpSegment segment = new TcpSegment(connectionKey.localPort(), connectionKey.remotePort(), this.seq, ackToSend, flags, null);
 
         this.seq++;
+
+        if (flags.contains(TcpFlag.ACK))
+        {
+            ackPending = false;
+        }
+
         unackedQueue.offer(new UnackedSegment(segment, this.seq));
         l4Engine.sendSegment(segment, connectionKey.remoteIp());
     }
 
     private void sendFlags(@NonNull EnumSet<TcpFlag> flags)
     {
-        TcpSegment segment = new TcpSegment(connectionKey.localPort(), connectionKey.remotePort(), this.seq, this.ack, flags, null);
+        int ackToSend = flags.contains(TcpFlag.ACK) ? this.ack : 0;
+        TcpSegment segment = new TcpSegment(connectionKey.localPort(), connectionKey.remotePort(), this.seq, ackToSend, flags, null);
+
+        if (flags.contains(TcpFlag.ACK))
+        {
+            ackPending = false;
+        }
+
         l4Engine.sendSegment(segment, connectionKey.remoteIp());
+    }
+
+    private void retransmitSegment(@NonNull UnackedSegment unacked)
+    {
+        // Sistema il numero dell'ack del pacchetto che si è perso prima di re-inviarlo (se serve)
+
+        TcpSegment original = unacked.segment;
+        TcpSegment toSend = original;
+
+        if (original.flags().contains(TcpFlag.ACK))
+        {
+            if (original.ackNumber() != this.ack)
+            {
+                toSend = new TcpSegment(connectionKey.localPort(),
+                                        connectionKey.remotePort(),
+                                        original.sequenceNumber(),
+                                        this.ack,
+                                        original.flags(),
+                                        original.payload());
+            }
+            ackPending = false;
+        }
+
+        unacked.ticksElapsed = 0;
+        l4Engine.sendSegment(toSend, connectionKey.remoteIp());
     }
 
     private void handleIncomingPayload()
@@ -446,6 +547,12 @@ public class TcpConnection
         state = (state == State.ESTABLISHED) ? State.FIN_WAIT_1 : State.LAST_ACK;
     }
 
+    private void enterTimeWait()
+    {
+        state = State.TIME_WAIT;
+        closingTimeout = TIME_WAIT_TICKS;
+    }
+
     private void setClosed()
     {
         if (state == State.CLOSED)
@@ -454,6 +561,8 @@ public class TcpConnection
         }
 
         state = State.CLOSED;
+        ackPending = false;
+        finPending = false;
         unackedQueue.clear();
         sendQueue.clear();
         receiveBuffer.clear();
@@ -504,14 +613,15 @@ public class TcpConnection
         UnackedSegment oldest = unackedQueue.peek();
         oldest.ticksElapsed++;
 
-        if (oldest.ticksElapsed < RETRANSMISSION_TIMEOUT)
+        long currentTimeout = Math.min((long) RETRANSMISSION_TIMEOUT << oldest.retries, MAX_RETRANSMISSION_TIMEOUT);
+        if (oldest.ticksElapsed < currentTimeout)
         {
             return;
         }
 
         oldest.retries++;
 
-        if (oldest.retries >= MAX_RETRIES)
+        if (oldest.retries > MAX_RETRIES)
         {
             MCNetworking.LOGGER.warn("Connessione scaduta");
             setClosed();
@@ -521,8 +631,7 @@ public class TcpConnection
         // Ritrasmissione pacchetto perso
         MCNetworking.LOGGER.warn("Ritrasmissione pacchetto perso");
 
-        oldest.ticksElapsed = 0;
-        l4Engine.sendSegment(oldest.segment, connectionKey.remoteIp());
+        retransmitSegment(oldest);
     }
 
 

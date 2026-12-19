@@ -52,7 +52,17 @@ public abstract class TcpL4Job extends L4Job
 
     protected abstract void handlePayload(@NonNull NetworkPayload payload, @NonNull TcpConnection connection);
 
+    /**
+     * Chiamato una volta quando il peer remoto invia FIN (lo stato passa a CLOSE_WAIT).
+     */
+    public void onTcpPeerClosed(@NonNull TcpConnection connection)
+    {
+        connection.close();
+    }
 
+    /**
+     * Chiamato una volta sola alla chiusura definitiva (lo stato passa a CLOSED).
+     */
     public void onTcpConnectionClosed(@NonNull TcpConnection connection)
     {
     }
