@@ -45,7 +45,7 @@ public class CliCompleteHandler implements HttpHandler
         byte[] bodyBytes = exchange.getRequestBody().readAllBytes();
         String draftCommand = new String(bodyBytes, StandardCharsets.UTF_8);
 
-        ClientPlayNetworking.send(new CommandCompletionC2SPayload(draftCommand, pos.orElse(null)));
+        ClientPlayNetworking.send(new CommandCompletionC2SPayload(draftCommand, pos.orElse(null), true));
 
         exchange.sendResponseHeaders(204, -1);
         exchange.close();

@@ -282,7 +282,7 @@ public class TerminalScreen extends Screen
             {
                 this.inputField.setValue(this.inputField.getValue().stripLeading());
 
-                ClientPlayNetworking.send(new CommandCompletionC2SPayload(this.inputField.getValue(), pos));
+                ClientPlayNetworking.send(new CommandCompletionC2SPayload(this.inputField.getValue(), pos, false));
 
                 return true;
             }
@@ -405,6 +405,21 @@ public class TerminalScreen extends Screen
 
         draftCommand = "";
         this.inputField.setValue("");
+    }
+
+    public void autocompletaComando(@NonNull CommandCompletionS2CPayload payload)
+    {
+        if (!this.pos.equals(payload.pos()))
+        {
+            return;
+        }
+
+        if (this.getInputFieldValue().startsWith(payload.autocompleted()))
+        {
+            return;
+        }
+
+        this.setInputFieldValue(payload.autocompleted());
     }
 
     // Metodo chiamato alla ricezione di un pacchetto TerminalOutputS2CPayload

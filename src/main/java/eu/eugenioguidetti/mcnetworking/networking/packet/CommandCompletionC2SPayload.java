@@ -19,7 +19,7 @@ import org.jspecify.annotations.NonNull;
  *
  * @author Eugenio Guidetti
  */
-public record CommandCompletionC2SPayload(String draftCommand, GlobalPos pos) implements CustomPacketPayload
+public record CommandCompletionC2SPayload(String draftCommand, GlobalPos pos, boolean isWebui) implements CustomPacketPayload
 {
     public static final CustomPacketPayload.Type<CommandCompletionC2SPayload> TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(
             MCNetworking.MOD_ID,
@@ -29,6 +29,8 @@ public record CommandCompletionC2SPayload(String draftCommand, GlobalPos pos) im
                                                                                                                         CommandCompletionC2SPayload::draftCommand,
                                                                                                                         GlobalPos.STREAM_CODEC,
                                                                                                                         CommandCompletionC2SPayload::pos,
+                                                                                                                        ByteBufCodecs.BOOL,
+                                                                                                                        CommandCompletionC2SPayload::isWebui,
                                                                                                                         CommandCompletionC2SPayload::new);
 
     @Override
