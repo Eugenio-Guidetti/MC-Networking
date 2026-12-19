@@ -20,8 +20,6 @@ import org.jspecify.annotations.NonNull;
  */
 public class TestClientL4Job extends TcpL4Job
 {
-    private boolean ricevuto = false;
-
     private final int destPort;
     private final Ipv4Address ipServer;
 
@@ -50,8 +48,6 @@ public class TestClientL4Job extends TcpL4Job
     {
         session.sendOutput(payload + "\n");
 
-        ricevuto = true;
-
         connection.close();
     }
 
@@ -68,6 +64,6 @@ public class TestClientL4Job extends TcpL4Job
     @Override
     protected boolean internalTick()
     {
-        return ricevuto;
+        return false;
     }
 }
