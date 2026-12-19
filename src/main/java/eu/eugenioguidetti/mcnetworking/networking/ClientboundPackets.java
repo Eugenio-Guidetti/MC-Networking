@@ -58,17 +58,18 @@ public class ClientboundPackets
     public static void handleCommandCompletionS2CPayload(@NonNull CommandCompletionS2CPayload payload,
                                                          ClientPlayNetworking.@NonNull Context context)
     {
-        // Invia il comando completato alla WebUI
-        CliStreamManager.broadcastCompletion(payload);
-
-        Minecraft client = Minecraft.getInstance();
-
-        if (client.gui.screen() instanceof TerminalScreen terminalScreen)
+        if (payload.isWebui())
         {
-            // Aggiungiamo l'output ricevuto dal server allo storico della UI
-            if (!terminalScreen.getInputFieldValue().startsWith(payload.autocompleted()))
+            // Invia il comando completato alla WebUI
+            CliStreamManager.broadcastCompletion(payload);
+        }
+        else
+        {
+            Minecraft client = Minecraft.getInstance();
+
+            if (client.gui.screen() instanceof TerminalScreen terminalScreen)
             {
-                terminalScreen.setInputFieldValue(payload.autocompleted());
+                terminalScreen.autocompletaComando(payload);
             }
         }
     }

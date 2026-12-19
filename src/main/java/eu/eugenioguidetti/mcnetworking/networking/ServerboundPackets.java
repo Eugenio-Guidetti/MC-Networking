@@ -112,7 +112,8 @@ public class ServerboundPackets
 
         if (foundCommands.size() == 1)
         {
-            ServerPlayNetworking.send(context.player(), new CommandCompletionS2CPayload(foundCommands.getFirst() + " ", globalPos));
+            ServerPlayNetworking.send(context.player(),
+                                      new CommandCompletionS2CPayload(foundCommands.getFirst() + " ", globalPos, payload.isWebui()));
         }
         else
         {
