@@ -65,7 +65,7 @@ public abstract class L4Job extends Job
             // Client
 
             this.localPort = l4Engine.allocateDynamicPort(protocol, this);
-            if (this.localPort < GlobalConstants.WELl_KNOWN_PORTS_FIRST) // allocateDynamicPort restituisce -1 solo se fallisce (porte esaurite)
+            if (this.localPort < GlobalConstants.DYNAMIC_PORTS_FIRST) // allocateDynamicPort restituisce -1 solo se fallisce (porte esaurite)
             {
                 session.sendOutput("Non è stato possibile allocare una porta dinamica\n");
                 terminate();

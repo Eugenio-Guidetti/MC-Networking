@@ -32,6 +32,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.getRK(ModBlocks.HOST_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.SERVER_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.REDSTONE_SENSOR_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.REDSTONE_ACTUATOR_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.HUB_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.SWITCH_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.ROUTER_BLOCK));
@@ -39,6 +41,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.getRK(ModBlocks.HOST_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.SERVER_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.REDSTONE_SENSOR_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.REDSTONE_ACTUATOR_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.HUB_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.SWITCH_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.ROUTER_BLOCK));

@@ -21,8 +21,8 @@ public class ShowIpCommand implements TerminalCommand
     @Override
     public void execute(@NonNull ConsoleSession session, String @NonNull [] args)
     {
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.show.ip.output_format").getString(),
-                                         session.getSelectedInterface().getIpAddress().toString()));
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.show.ip.output_format",
+                                                  session.getSelectedInterface().getIpAddress().toString()));
     }
 
     @Override
@@ -32,8 +32,8 @@ public class ShowIpCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.show.ip").getString();
+        return Component.translatable("mcnetworking.cli.command.description.show.ip");
     }
 }

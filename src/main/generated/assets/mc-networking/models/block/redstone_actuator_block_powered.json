@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "minecraft:block/iron_block",
+    "front": "mc-networking:block/rj45_face",
+    "side": "minecraft:block/iron_block",
+    "top": "mc-networking:block/redstone_actuator_block_powered"
+  }
+}

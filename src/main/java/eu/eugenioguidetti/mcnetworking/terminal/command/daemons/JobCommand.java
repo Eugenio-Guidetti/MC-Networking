@@ -35,8 +35,8 @@ public class JobCommand extends AbstractDaemonCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.job").getString();
+        return Component.translatable("mcnetworking.cli.command.description.job");
     }
 }

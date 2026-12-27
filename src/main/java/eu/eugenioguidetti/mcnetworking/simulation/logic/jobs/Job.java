@@ -6,10 +6,12 @@ Cognome: Guidetti
 Data: 21/07/2026
  */
 
+import eu.eugenioguidetti.mcnetworking.MCNetworking;
 import eu.eugenioguidetti.mcnetworking.block.entity.NetworkingBlockEntity;
 import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalCache;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalSignal;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import org.jspecify.annotations.NonNull;
 
@@ -49,18 +51,25 @@ public abstract class Job
             return true;
         }
 
-        boolean completed = internalTick();
-
-        if (completed || !running)
+        try
+        {
+            if (!running || internalTick())
+            {
+                terminate();
+                return true;
+            }
+        }
+        catch (RuntimeException e)
         {
             terminate();
-            return true;
+            session.sendError(Component.translatable("mcnetworking.cli.job_error_format", this.getClass().getSimpleName()), e);
+            MCNetworking.LOGGER.error("Errore job", e);
         }
 
         return false;
     }
 
-    protected void terminate()
+    protected final void terminate()
     {
         if (!running)
         {
@@ -86,7 +95,7 @@ public abstract class Job
     {
     }
 
-    public final void setId(int jobId)
+    public final void setId(int jobId) throws RuntimeException
     {
         if (jobId <= 0 || jobId > MAX_JOBS)
         {
@@ -107,7 +116,16 @@ public abstract class Job
 
         session.updateOutput();
 
-        onStart();
+        try
+        {
+            onStart();
+        }
+        catch (RuntimeException e)
+        {
+            terminate();
+            MCNetworking.LOGGER.error("Errore job", e);
+            throw e;
+        }
     }
 
     public int getJobId()

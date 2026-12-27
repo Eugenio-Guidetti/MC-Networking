@@ -85,15 +85,13 @@ public abstract class CommandRegistrar
 
         if (matchCount == 0)
         {
-            session.sendOutput(String.format(Component.translatable("mcnetworking.cli.unknown_command_format").getString(),
-                                             partialCommandName));
+            session.sendOutput(Component.translatable("mcnetworking.cli.unknown_command_format", partialCommandName));
 
             return;
         }
         else if (matchCount > 1)
         {
-            session.sendOutput(String.format(Component.translatable("mcnetworking.cli.ambiguous_command_format").getString(),
-                                             partialCommandName));
+            session.sendOutput(Component.translatable("mcnetworking.cli.ambiguous_command_format", partialCommandName));
             return;
         }
 
@@ -114,16 +112,14 @@ public abstract class CommandRegistrar
                 }
                 else
                 {
-                    session.sendError(String.format(Component.translatable("mcnetworking.cli.cannot_undo_command_format").getString(),
-                                                    matchedCommandName));
+                    session.sendError(Component.translatable("mcnetworking.cli.cannot_undo_command_format", matchedCommandName));
                 }
             }
             else
             {
                 if (command instanceof CommandRegistrar && args.length == 1)
                 {
-                    session.sendOutput(String.format(Component.translatable("mcnetworking.cli.incomplete_command_format").getString(),
-                                                     partialCommandName));
+                    session.sendOutput(Component.translatable("mcnetworking.cli.incomplete_command_format", partialCommandName));
                 }
                 else
                 {
@@ -133,23 +129,19 @@ public abstract class CommandRegistrar
         }
         catch (ArrayIndexOutOfBoundsException e)
         {
-            session.sendError(String.format(Component.translatable("mcnetworking.cli.missing_argument_error_format").getString(),
-                                            matchedCommandName));
+            session.sendError(Component.translatable("mcnetworking.cli.missing_argument_error_format", matchedCommandName));
         }
         catch (IllegalArgumentException e)
         {
-            session.sendError(String.format(Component.translatable("mcnetworking.cli.invalid_argument_error_format").getString(),
-                                            matchedCommandName), e);
+            session.sendError(Component.translatable("mcnetworking.cli.invalid_argument_error_format", matchedCommandName), e);
         }
         catch (IllegalStateException e)
         {
-            session.sendError(String.format(Component.translatable("mcnetworking.cli.invalid_state_error_format").getString(),
-                                            matchedCommandName), e);
+            session.sendError(Component.translatable("mcnetworking.cli.invalid_state_error_format", matchedCommandName), e);
         }
         catch (Exception e)
         {
-            session.sendError(String.format(Component.translatable("mcnetworking.cli.generic_error_format").getString(),
-                                            matchedCommandName), e);
+            session.sendError(Component.translatable("mcnetworking.cli.generic_error_format", matchedCommandName), e);
 
             MCNetworking.LOGGER.error("Errore generico: ", e);
         }

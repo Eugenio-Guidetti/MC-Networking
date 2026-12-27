@@ -22,7 +22,7 @@ public class ShowJobsCommand implements TerminalCommand
     @Override
     public void execute(@NonNull ConsoleSession session, String @NonNull [] args)
     {
-        session.sendOutput(Component.translatable("mcnetworking.cli.command.show.jobs.output").getString());
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.show.jobs.output"));
 
         for (Job j : session.getDevice().getRunningJobs())
         {
@@ -37,8 +37,8 @@ public class ShowJobsCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.show.jobs").getString();
+        return Component.translatable("mcnetworking.cli.command.description.show.jobs");
     }
 }

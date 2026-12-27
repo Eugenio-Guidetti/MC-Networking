@@ -7,10 +7,14 @@ Data: 16/12/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.block.registry.ModBlockEntities;
-import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l7.TestHttpServer;
+import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l7.HttpServer;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpReply;
+import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpRequest;
+import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalCache;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 
@@ -20,11 +24,14 @@ import org.jspecify.annotations.NonNull;
  */
 public class ServerBlockEntity extends HostBlockEntity
 {
-    private boolean serviziAvviati = false;
-
     public ServerBlockEntity(BlockPos pos, BlockState state)
     {
-        super(ModBlockEntities.SERVER_BLOCK_ENTITY, pos, state);
+        this(ModBlockEntities.SERVER_BLOCK_ENTITY, pos, state);
+    }
+
+    public ServerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state)
+    {
+        super(type, pos, state);
     }
 
 
@@ -37,18 +44,30 @@ public class ServerBlockEntity extends HostBlockEntity
 
 
     @Override
-    public void tickServer(Level level)
+    protected void onStart()
     {
         // Avvio dei servizi, solo lato server (MC)
 
-        super.tickServer(level);
+        super.onStart();
 
-        if (!serviziAvviati)
+        ConsoleSession session = TerminalCache.getOrCreateSession(this).session();
+
+        try
         {
-            TerminalCache.getOrCreateSession(this);
-            startJob(new TestHttpServer(this, 80), false);
-
-            serviziAvviati = true;
+            avviaServizi();
         }
+        catch (RuntimeException e)
+        {
+            session.sendError(Component.translatable("mcnetworking.cli.couldnt_start_services"), e);
+        }
+    }
+
+    protected void avviaServizi() throws RuntimeException
+    {
+        HttpServer httpServer = new HttpServer(this).addHandler(HttpRequest.HttpMethod.GET, "/", (request, connection) ->
+        {
+            return HttpReply.builder(200, "OK").build();
+        });
+        startJob(httpServer, false);
     }
 }

@@ -16,13 +16,11 @@ import org.slf4j.LoggerFactory;
 TODO:
  --- Gameplay: ---
  - item "busta" per creare PDU custom
- - Rivedere ricetta crafting
+ - Rivedere ricette crafting
  - Scambio connettori fisici interfacce
  .
  --- Funzionalità: ---
  - Gestione servizi dei server: DNS, DHCP
- - Server HTTP
- - Client HTTP (comando curl)
  .
  --- Terminale: ---
  .
@@ -33,7 +31,6 @@ TODO:
  - routing
  - DNS
  - DHCP
- - Risolvere problemi TCP
  .
  --- WebUI: ---
  - Client HTTP tramite browser giocatore

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "mc-networking:item/switch_block"
+    "layer0": "mc-networking:block/switch_block"
   }
 }

@@ -63,6 +63,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider
         translationBuilder.add(ModBlocks.HUB_BLOCK, "Hub");
         translationBuilder.add(ModBlocks.SWITCH_BLOCK, "Switch");
         translationBuilder.add(ModBlocks.ROUTER_BLOCK, "Router");
+        translationBuilder.add(ModBlocks.SERVER_BLOCK, "Server");
+        translationBuilder.add(ModBlocks.REDSTONE_SENSOR_BLOCK, "Redstone sensor");
+        translationBuilder.add(ModBlocks.REDSTONE_ACTUATOR_BLOCK, "Redstone actuator");
 
 
         // --- Creative mode tabs ---
@@ -93,7 +96,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider
         translationBuilder.add("mcnetworking.cli.missing_argument_error_format", "Missing argument: %s");
         translationBuilder.add("mcnetworking.cli.invalid_argument_error_format", "Invalid argument: %s");
         translationBuilder.add("mcnetworking.cli.invalid_state_error_format", "Invalid state: %s");
+        translationBuilder.add("mcnetworking.cli.job_error_format", "Job %s had an error: ");
         translationBuilder.add("mcnetworking.cli.generic_error_format", "Generic error: %s");
+
+        translationBuilder.add("mcnetworking.cli.couldnt_start_daemons", "Couldn't start daemons");
+        translationBuilder.add("mcnetworking.cli.couldnt_start_services", "Couldn't start services");
 
         translationBuilder.add("mcnetworking.cli.destination_host_unreachable", "Destination host unreachable\n");
         translationBuilder.add("mcnetworking.cli.default_gateway_unreachable", "Default gateway unreachable\n");
@@ -165,6 +172,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider
         translationBuilder.add("mcnetworking.cli.command.jobs.daemon_not_running_format", "Daemon %s not running");
         translationBuilder.add("mcnetworking.cli.command.jobs.already_running_format", "Job %s is already running");
 
+        translationBuilder.add("mcnetworking.cli.command.curl.received_invalid_payload_format", "Received invalid payload: %s\n");
+        translationBuilder.add("mcnetworking.cli.command.curl.connection_closed", "Connection closed\n");
+
         translationBuilder.add("mcnetworking.cli.command.description.help",
                                "help Shows available commands\nhelp <command> Shows how to use the specified command\n");
         translationBuilder.add("mcnetworking.cli.command.description.no", "no <command> undoes the specified command\n");
@@ -217,5 +227,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider
 
         translationBuilder.add("mcnetworking.cli.command.description.traceroute",
                                "traceroute <dest_ip> [resends_per_hop] Traces the route to reach the specified ip address\n");
+
+        translationBuilder.add("mcnetworking.cli.command.description.curl",
+                               "curl <ip_server[:porta]> [endpoint [metodo [body]]] Sends the indicated HTTP request to the specified server and prints the replyn");
     }
 }

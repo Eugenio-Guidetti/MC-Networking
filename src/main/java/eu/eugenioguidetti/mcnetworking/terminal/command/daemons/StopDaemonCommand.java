@@ -42,8 +42,8 @@ public class StopDaemonCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.job.stop").getString();
+        return Component.translatable("mcnetworking.cli.command.description.job.stop");
     }
 }

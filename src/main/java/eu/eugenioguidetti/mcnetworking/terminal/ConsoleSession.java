@@ -55,6 +55,21 @@ public class ConsoleSession
         updateOutput();
     }
 
+    public void sendOutput(@NonNull Component component)
+    {
+        this.sendOutput(component.getString());
+    }
+
+    public void sendError(@NonNull Component error)
+    {
+        this.sendOutput(Component.translatable("mcnetworking.cli.error_format", error.getString()));
+    }
+
+    public void sendError(@NonNull Component error, @NonNull Exception e)
+    {
+        sendError(Component.literal(error.getString() + ": " + e.getMessage()));
+    }
+
     public void updateOutput()
     {
         TerminalCache.CacheValue cached = TerminalCache.getOrCreateSession(level, pos);
@@ -71,15 +86,6 @@ public class ConsoleSession
         }
     }
 
-    public void sendError(String error)
-    {
-        sendOutput(String.format(Component.translatable("mcnetworking.cli.error_format").getString(), error));
-    }
-
-    public void sendError(String error, @NonNull Exception e)
-    {
-        sendError(error + ": " + e.getMessage());
-    }
 
     public BlockPos getPos()
     {

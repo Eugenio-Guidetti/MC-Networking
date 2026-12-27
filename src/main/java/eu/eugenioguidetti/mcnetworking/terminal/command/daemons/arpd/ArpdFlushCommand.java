@@ -28,8 +28,8 @@ public class ArpdFlushCommand implements TerminalCommand
 
         if (arpJobId == -1)
         {
-            session.sendError(String.format(Component.translatable("mcnetworking.cli.command.jobs.daemon_not_running_format").getString(),
-                                            ArpManager.class.getSimpleName()));
+            session.sendError(Component.translatable("mcnetworking.cli.command.jobs.daemon_not_running_format",
+                                                     ArpManager.class.getSimpleName()));
 
             return;
         }
@@ -38,8 +38,7 @@ public class ArpdFlushCommand implements TerminalCommand
 
         if (optionalJob.isEmpty())
         {
-            session.sendError(String.format(Component.translatable("mcnetworking.cli.command.jobs.not_found_format").getString(),
-                                            arpJobId));
+            session.sendError(Component.translatable("mcnetworking.cli.command.jobs.not_found_format", arpJobId));
 
             return;
         }
@@ -55,8 +54,8 @@ public class ArpdFlushCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.arpd.flush").getString();
+        return Component.translatable("mcnetworking.cli.command.description.arpd.flush");
     }
 }

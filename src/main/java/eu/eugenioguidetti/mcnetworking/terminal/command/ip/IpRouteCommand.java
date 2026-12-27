@@ -124,9 +124,9 @@ public class IpRouteCommand implements UndoableTerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.ip.route").getString();
+        return Component.translatable("mcnetworking.cli.command.description.ip.route");
     }
 
     @Override

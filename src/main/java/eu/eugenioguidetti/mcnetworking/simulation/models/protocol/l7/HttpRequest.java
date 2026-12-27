@@ -6,7 +6,11 @@ Cognome: Guidetti
 Data: 12/12/2026
  */
 
+import eu.eugenioguidetti.mcnetworking.Utils;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+import java.util.Map;
 
 import static eu.eugenioguidetti.mcnetworking.GlobalConstants.httpVersion;
 
@@ -54,6 +58,24 @@ public class HttpRequest extends AbstractHttpMessage
         return uri;
     }
 
+    public String getPath()
+    {
+        int queryIdx = this.uri.indexOf('?');
+        return (queryIdx >= 0) ? this.uri.substring(0, queryIdx) : this.uri;
+    }
+
+    public Map<String, String> queryToMap()
+    {
+        int queryIdx = this.uri.indexOf('?');
+
+        if (queryIdx == -1)
+        {
+            return Map.of();
+        }
+
+        return Utils.queryToMap(this.uri.substring(queryIdx + 1));
+    }
+
 
     @Override
     public @NonNull String getFirstLine()
@@ -85,9 +107,9 @@ public class HttpRequest extends AbstractHttpMessage
         }
 
         @Override
-        public @NonNull Builder body(String body)
+        public @NonNull Builder body(@Nullable String body)
         {
-            if (this.method == HttpRequest.HttpMethod.GET || this.method == HttpRequest.HttpMethod.DELETE)
+            if (body != null && (this.method == HttpRequest.HttpMethod.GET || this.method == HttpRequest.HttpMethod.DELETE))
             {
                 throw new IllegalStateException("Il metodo " + this.method + " non accetta un body");
             }

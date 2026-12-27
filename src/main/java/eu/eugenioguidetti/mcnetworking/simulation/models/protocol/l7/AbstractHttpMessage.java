@@ -47,7 +47,7 @@ public abstract class AbstractHttpMessage implements L7Payload
     public @NonNull String getDisplayString()
     {
         StringBuilder sb = new StringBuilder();
-        sb.append(getFirstLine()).append("\n");
+        sb.append(getFirstLine());
 
         for (var entry : headers.entrySet())
         {

@@ -49,9 +49,7 @@ public class PingJob extends Job
     @Override
     protected void onStart()
     {
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.ping.title_format").getString(),
-                                         destIp,
-                                         remainingResends));
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.ping.title_format", destIp, remainingResends));
 
         super.onStart();
     }
@@ -91,10 +89,7 @@ public class PingJob extends Job
         }
 
         int waited = PING_INTERVAL_TICKS - timerTicks;
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.ping.reply_format").getString(),
-                                         sourceIp,
-                                         waited,
-                                         ttl));
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.ping.reply_format", sourceIp, waited, ttl));
 
         stats.addReceivedPacket(waited);
         receivedReplyForSequence = true;
@@ -137,7 +132,7 @@ public class PingJob extends Job
         // Anticipa l'invio del prossimo ping
         timerTicks = Math.min(timerTicks, 20);
 
-        session.sendOutput(Component.translatable("mcnetworking.cli.command.ping.timeout").getString());
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.ping.timeout"));
     }
 
     @Override
@@ -189,18 +184,20 @@ public class PingJob extends Job
             if (lostPackets >= 0)
             {
                 String percFormattata = String.format(java.util.Locale.ROOT, "%.2f", lostPackets * 100d / sentPackets);
-                pacchettiPersi = String.format(Component.translatable("mcnetworking.cli.command.ping.stats_lost_format").getString(),
-                                               lostPackets,
-                                               percFormattata);
+                pacchettiPersi = Component
+                        .translatable("mcnetworking.cli.command.ping.stats_lost_format", lostPackets, percFormattata)
+                        .getString();
             }
 
-            return String.format(Component.translatable("mcnetworking.cli.command.ping.stats_format").getString(),
-                                 destIp,
-                                 mediaFormattata,
-                                 sentPackets,
-                                 totResends,
-                                 receivedPackets,
-                                 pacchettiPersi);
+            return Component
+                    .translatable("mcnetworking.cli.command.ping.stats_format",
+                                  destIp,
+                                  mediaFormattata,
+                                  sentPackets,
+                                  totResends,
+                                  receivedPackets,
+                                  pacchettiPersi)
+                    .getString();
         }
     }
 }

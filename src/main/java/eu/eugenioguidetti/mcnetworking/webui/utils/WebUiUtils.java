@@ -7,6 +7,7 @@ Data: 03/11/2026
  */
 
 import com.sun.net.httpserver.HttpExchange;
+import eu.eugenioguidetti.mcnetworking.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -15,7 +16,6 @@ import org.jspecify.annotations.NonNull;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
@@ -27,28 +27,7 @@ public class WebUiUtils
 {
     public static @NonNull Map<String, String> queryToMap(String query)
     {
-        Map<String, String> result = new HashMap<>();
-
-        if (query == null)
-        {
-            return result;
-        }
-
-        String[] pairs = query.split("&");
-        for (String pair : pairs)
-        {
-            String[] keyValue = pair.split("=");
-            if (keyValue.length > 1)
-            {
-                result.put(keyValue[0], keyValue[1]);
-            }
-            else
-            {
-                result.put(keyValue[0], ""); // Se non c'è un valore dopo "="
-            }
-        }
-
-        return result;
+        return Utils.queryToMap(query);
     }
 
 

@@ -20,7 +20,7 @@ import org.jspecify.annotations.NonNull;
 public class ArpdStartCommand implements TerminalCommand
 {
     @Override
-    public void execute(@NonNull ConsoleSession session, String @NonNull [] args)
+    public void execute(@NonNull ConsoleSession session, String @NonNull [] args) throws RuntimeException
     {
         AbstractL3NetworkingBlockEntity netEntity = (AbstractL3NetworkingBlockEntity) session.getDevice();
 
@@ -31,7 +31,7 @@ public class ArpdStartCommand implements TerminalCommand
                                                                   .getString(), ArpManager.class.getSimpleName()));
         }
 
-        netEntity.startArpManager();
+        netEntity.avviaArpManager();
     }
 
     @Override
@@ -41,8 +41,8 @@ public class ArpdStartCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.arpd.start").getString();
+        return Component.translatable("mcnetworking.cli.command.description.arpd.start");
     }
 }

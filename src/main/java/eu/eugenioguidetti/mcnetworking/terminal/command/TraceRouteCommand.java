@@ -21,7 +21,7 @@ import org.jspecify.annotations.NonNull;
 public class TraceRouteCommand implements TerminalCommand
 {
     @Override
-    public void execute(@NonNull ConsoleSession session, String @NonNull [] args)
+    public void execute(@NonNull ConsoleSession session, String @NonNull [] args) throws RuntimeException
     {
         AbstractL3NetworkingBlockEntity l3NetEntity = (AbstractL3NetworkingBlockEntity) session.getDevice();
         Ipv4Address destIp = new Ipv4Address(args[1]);
@@ -59,8 +59,8 @@ public class TraceRouteCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.traceroute").getString();
+        return Component.translatable("mcnetworking.cli.command.description.traceroute");
     }
 }

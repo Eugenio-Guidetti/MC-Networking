@@ -49,8 +49,8 @@ public class ShowInterfacesCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.show.interfaces").getString();
+        return Component.translatable("mcnetworking.cli.command.description.show.interfaces");
     }
 }

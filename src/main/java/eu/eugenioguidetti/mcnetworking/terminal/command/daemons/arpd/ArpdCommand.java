@@ -72,8 +72,8 @@ public class ArpdCommand extends AbstractDaemonCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.arpd").getString();
+        return Component.translatable("mcnetworking.cli.command.description.arpd");
     }
 }

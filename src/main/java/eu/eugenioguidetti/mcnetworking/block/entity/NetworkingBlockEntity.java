@@ -60,6 +60,8 @@ public abstract class NetworkingBlockEntity extends BlockEntity implements Netwo
     protected int nextJobId = 1;
     protected int foregroundJobId = -1;
 
+    private boolean onStartCalled = false;
+
     public NetworkingBlockEntity(BlockEntityType<?> type, BlockPos worldPosition, BlockState blockState)
     {
         super(type, worldPosition, blockState);
@@ -226,7 +228,7 @@ public abstract class NetworkingBlockEntity extends BlockEntity implements Netwo
         return assignedId;
     }
 
-    public int startJob(@NonNull Job job, boolean foreground)
+    public int startJob(@NonNull Job job, boolean foreground) throws RuntimeException
     {
         if (job.isRunning())
         {
@@ -312,6 +314,14 @@ public abstract class NetworkingBlockEntity extends BlockEntity implements Netwo
     }
 
 
+    /**
+     * Chiamato solo sul server quando la NetEntity si avvia
+     */
+    protected void onStart()
+    {
+    }
+
+
     // --- Metodi minecraft ---
 
 
@@ -392,6 +402,13 @@ public abstract class NetworkingBlockEntity extends BlockEntity implements Netwo
             // Almeno un job è terminato
             ConsoleSession session = TerminalCache.getOrCreateSession(this).session();
             session.updateOutput();
+        }
+
+        if (!this.onStartCalled)
+        {
+            this.onStartCalled = true;
+
+            this.onStart();
         }
     }
 

@@ -14,33 +14,51 @@ import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpReply;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpRequest;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.L7Payload;
+import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 
 /**
  *
  * @author Eugenio Guidetti
  */
-public class TestHttpClient extends TcpL4Job
+public class CurlJob extends TcpL4Job
 {
+    private final Ipv4Address destIp;
     private final int destPort;
-    private final Ipv4Address ipServer;
+    private final String uri;
+    private final HttpRequest.HttpMethod metodo;
+    private final String body;
 
-    public TestHttpClient(HostBlockEntity netEntity, Ipv4Address ipServer, int destPort)
+    public CurlJob(@NonNull HostBlockEntity l4netEntity,
+                   @NonNull Ipv4Address destIp,
+                   int destPort,
+                   @NonNull String uri,
+                   HttpRequest.HttpMethod metodo,
+                   String body)
     {
-        super(netEntity);
+        super(l4netEntity);
 
+        this.destIp = destIp;
         this.destPort = destPort;
-        this.ipServer = ipServer;
+        this.uri = uri;
+        this.metodo = metodo;
+        this.body = body;
     }
+
 
     @Override
     protected void onL4Start()
     {
         super.onL4Start();
 
-        L7Payload request = HttpRequest.builder(HttpRequest.HttpMethod.GET, "/").build();
+        L7Payload request = HttpRequest
+                .builder(metodo, uri)
+                .addHeader("User-Agent", this.getClass().getSimpleName())
+                .addHeader("Accept", "*/*")
+                .body(body)
+                .build();
 
-        sendData(request, ipServer, destPort);
+        sendData(request, destIp, destPort);
     }
 
     @Override
@@ -48,7 +66,7 @@ public class TestHttpClient extends TcpL4Job
     {
         if (!(payload instanceof HttpReply reply))
         {
-            session.sendOutput("Ricevuto payload non valido: " + payload + "\n");
+            session.sendOutput(Component.translatable("mcnetworking.cli.command.curl.received_invalid_payload_format", payload));
             connection.close();
             return;
         }
@@ -63,7 +81,7 @@ public class TestHttpClient extends TcpL4Job
     {
         super.onTcpConnectionClosed(connection);
 
-        session.sendOutput("Connessione chiusa\n");
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.curl.connection_closed"));
 
         terminate();
     }

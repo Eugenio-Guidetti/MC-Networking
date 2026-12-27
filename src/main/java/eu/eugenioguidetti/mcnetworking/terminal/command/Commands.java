@@ -12,8 +12,8 @@ import eu.eugenioguidetti.mcnetworking.terminal.command.globalConfig.HostnameCom
 import eu.eugenioguidetti.mcnetworking.terminal.command.interfaceConfig.InterfaceCommand;
 import eu.eugenioguidetti.mcnetworking.terminal.command.ip.IpCommand;
 import eu.eugenioguidetti.mcnetworking.terminal.command.privExec.ConfigureTerminalCommand;
+import eu.eugenioguidetti.mcnetworking.terminal.command.privExec.CurlCommand;
 import eu.eugenioguidetti.mcnetworking.terminal.command.show.ShowCommand;
-import eu.eugenioguidetti.mcnetworking.terminal.command.test.TestCommand;
 import eu.eugenioguidetti.mcnetworking.terminal.command.userExec.EnableCommand;
 
 /**
@@ -31,6 +31,7 @@ public class Commands extends CommandRegistrar
 
         commands.put("clear", new ClearCommand());
         commands.put("configure", new ConfigureTerminalCommand());
+        commands.put("curl", new CurlCommand());
         commands.put("enable", new EnableCommand());
         commands.put("end", new EndCommand());
         commands.put("exit", new ExitCommand());
@@ -43,7 +44,5 @@ public class Commands extends CommandRegistrar
 
         commands.put("help", new HelpCommand(this));
         commands.put("no", new NoCommand(this));
-
-        commands.put("test", new TestCommand());
     }
 }

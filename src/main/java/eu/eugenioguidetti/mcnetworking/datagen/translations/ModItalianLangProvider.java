@@ -7,6 +7,7 @@ Data: 25/05/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.MCNetworking;
+import eu.eugenioguidetti.mcnetworking.block.registry.ModBlocks;
 import eu.eugenioguidetti.mcnetworking.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -59,7 +60,8 @@ public class ModItalianLangProvider extends FabricLanguageProvider
 
 
         // --- Blocks ---
-        //translationBuilder.add(ModBlocks., "Nome blocco");
+        translationBuilder.add(ModBlocks.REDSTONE_SENSOR_BLOCK, "Sensore di redstone");
+        translationBuilder.add(ModBlocks.REDSTONE_ACTUATOR_BLOCK, "Attuatore di redstone");
 
 
         // --- Creative mode tabs ---
@@ -92,7 +94,11 @@ public class ModItalianLangProvider extends FabricLanguageProvider
         translationBuilder.add("mcnetworking.cli.missing_argument_error_format", "Argomento mancante: %s");
         translationBuilder.add("mcnetworking.cli.invalid_argument_error_format", "Argomento invalido: %s");
         translationBuilder.add("mcnetworking.cli.invalid_state_error_format", "Stato invalido: %s");
+        translationBuilder.add("mcnetworking.cli.job_error_format", "Errore del job %s: ");
         translationBuilder.add("mcnetworking.cli.generic_error_format", "Errore generico: %s");
+
+        translationBuilder.add("mcnetworking.cli.couldnt_start_daemons", "Impossibile avviare i demoni");
+        translationBuilder.add("mcnetworking.cli.couldnt_start_services", "Impossibile avviare i servizi");
 
         translationBuilder.add("mcnetworking.cli.destination_host_unreachable", "Host non raggiungibile\n");
         translationBuilder.add("mcnetworking.cli.default_gateway_unreachable", "Default gateway non raggiungibile\n");
@@ -163,6 +169,9 @@ public class ModItalianLangProvider extends FabricLanguageProvider
         translationBuilder.add("mcnetworking.cli.command.jobs.daemon_not_running_format", "Demone %s non in esecuzione");
         translationBuilder.add("mcnetworking.cli.command.jobs.already_running_format", "Il demone %s è già in esecuzione");
 
+        translationBuilder.add("mcnetworking.cli.command.curl.received_invalid_payload_format", "Ricevuto payload invalido: %s\n");
+        translationBuilder.add("mcnetworking.cli.command.curl.connection_closed", "Connessione chiusa\n");
+
         translationBuilder.add("mcnetworking.cli.command.description.help",
                                "help Mostra i comandi disponibili\nhelp <comando> Mostra come usare il comando specificato\n");
         translationBuilder.add("mcnetworking.cli.command.description.no", "no <comando> annulla il comando specificato\n");
@@ -218,5 +227,8 @@ public class ModItalianLangProvider extends FabricLanguageProvider
 
         translationBuilder.add("mcnetworking.cli.command.description.traceroute",
                                "traceroute <ip_destinazione> [invii_per_hop] Calcola la rotta per raggiungere l'indirizzo ip specificato\n");
+
+        translationBuilder.add("mcnetworking.cli.command.description.curl",
+                               "curl <ip_server[:porta]> [endpoint [metodo [body]]] Invia la richiesta HTTP descritta al server specificato e mostra la risposta\n");
     }
 }

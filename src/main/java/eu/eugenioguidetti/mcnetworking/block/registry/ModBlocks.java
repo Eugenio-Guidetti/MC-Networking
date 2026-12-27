@@ -7,6 +7,8 @@ Data: 24/05/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.MCNetworking;
+import eu.eugenioguidetti.mcnetworking.block.IoT.RedstoneActuatorBlock;
+import eu.eugenioguidetti.mcnetworking.block.IoT.RedstoneSensorBlock;
 import eu.eugenioguidetti.mcnetworking.block.custom.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,6 +27,7 @@ import java.util.function.Function;
  *
  * @author Eugenio Guidetti
  */
+@SuppressWarnings("SameParameterValue")
 public class ModBlocks
 {
     public static final Block HOST_BLOCK = registerBlock("host_block", HostBlock::new, BlockBehaviour.Properties.of().strength(4), true);
@@ -33,6 +36,16 @@ public class ModBlocks
                                                            ServerBlock::new,
                                                            BlockBehaviour.Properties.of().strength(4),
                                                            true);
+
+    public static final Block REDSTONE_SENSOR_BLOCK = registerBlock("redstone_sensor_block",
+                                                                    RedstoneSensorBlock::new,
+                                                                    BlockBehaviour.Properties.of().strength(4),
+                                                                    true);
+
+    public static final Block REDSTONE_ACTUATOR_BLOCK = registerBlock("redstone_actuator_block",
+                                                                      RedstoneActuatorBlock::new,
+                                                                      BlockBehaviour.Properties.of().strength(4),
+                                                                      true);
 
     public static final Block HUB_BLOCK = registerBlock("hub_block", HubBlock::new, BlockBehaviour.Properties.of().strength(4), true);
 

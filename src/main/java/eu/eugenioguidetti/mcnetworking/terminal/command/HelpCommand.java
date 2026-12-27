@@ -54,8 +54,7 @@ public class HelpCommand implements TerminalCommand
 
             if (command == null)
             {
-                output = String.format(Component.translatable("mcnetworking.cli.unknown_command_format").getString(),
-                                       matchedCommands.getFirst());
+                output = Component.translatable("mcnetworking.cli.unknown_command_format", matchedCommands.getFirst()).getString();
                 return;
             }
 
@@ -70,7 +69,7 @@ public class HelpCommand implements TerminalCommand
             }
             else
             {
-                output = command.getDescription(session);
+                output = command.getDescription(session).getString();
             }
         }
         else
@@ -88,8 +87,8 @@ public class HelpCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.help").getString();
+        return Component.translatable("mcnetworking.cli.command.description.help");
     }
 }

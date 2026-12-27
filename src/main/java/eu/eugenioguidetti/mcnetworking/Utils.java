@@ -17,7 +17,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static eu.eugenioguidetti.mcnetworking.GlobalConstants.LOOPBACK_NAME;
 
@@ -76,7 +78,7 @@ public abstract class Utils
     {
         if (commands == null || commands.isEmpty())
         {
-            return String.format(Component.translatable("mcnetworking.cli.command.no_available_commands_format").getString(), draftCommand);
+            return Component.translatable("mcnetworking.cli.command.no_available_commands_format", draftCommand).getString();
         }
 
         commands.sort(String::compareTo);
@@ -94,6 +96,7 @@ public abstract class Utils
         return sb.toString();
     }
 
+
     public static int calcDistanceSquared(@NonNull BlockPos posA, @NonNull BlockPos posB)
     {
         int dist = 0;
@@ -103,5 +106,32 @@ public abstract class Utils
         dist += (int) Math.pow(posA.getZ() - posB.getZ(), 2);
 
         return dist;
+    }
+
+
+    public static @NonNull Map<String, String> queryToMap(String query)
+    {
+        Map<String, String> result = new HashMap<>();
+
+        if (query == null)
+        {
+            return result;
+        }
+
+        String[] pairs = query.split("&");
+        for (String pair : pairs)
+        {
+            String[] keyValue = pair.split("=");
+            if (keyValue.length > 1)
+            {
+                result.put(keyValue[0], keyValue[1]);
+            }
+            else
+            {
+                result.put(keyValue[0], ""); // Se non c'è un valore dopo "="
+            }
+        }
+
+        return result;
     }
 }

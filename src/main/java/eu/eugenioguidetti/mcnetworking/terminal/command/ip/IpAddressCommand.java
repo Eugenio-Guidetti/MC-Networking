@@ -97,9 +97,9 @@ public class IpAddressCommand implements UndoableTerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.ip.address").getString();
+        return Component.translatable("mcnetworking.cli.command.description.ip.address");
     }
 
     @Override

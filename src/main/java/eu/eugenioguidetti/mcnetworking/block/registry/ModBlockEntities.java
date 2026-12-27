@@ -7,6 +7,8 @@ Data: 25/05/2026
  */
 
 import eu.eugenioguidetti.mcnetworking.MCNetworking;
+import eu.eugenioguidetti.mcnetworking.block.IoT.RedstoneActuatorBlockEntity;
+import eu.eugenioguidetti.mcnetworking.block.IoT.RedstoneSensorBlockEntity;
 import eu.eugenioguidetti.mcnetworking.block.entity.*;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
@@ -30,6 +32,16 @@ public class ModBlockEntities
     public static final BlockEntityType<ServerBlockEntity> SERVER_BLOCK_ENTITY = registerBlockEntity("server_block",
                                                                                                      ServerBlockEntity::new,
                                                                                                      ModBlocks.SERVER_BLOCK);
+
+    public static final BlockEntityType<RedstoneSensorBlockEntity> REDSTONE_SENSOR_BLOCK_ENTITY = registerBlockEntity(
+            "redstone_sensor_block",
+            RedstoneSensorBlockEntity::new,
+            ModBlocks.REDSTONE_SENSOR_BLOCK);
+
+    public static final BlockEntityType<RedstoneActuatorBlockEntity> REDSTONE_ACTUATOR_BLOCK_ENTITY = registerBlockEntity(
+            "redstone_actuator_block",
+            RedstoneActuatorBlockEntity::new,
+            ModBlocks.REDSTONE_ACTUATOR_BLOCK);
 
     public static final BlockEntityType<HubBlockEntity> HUB_BLOCK_ENTITY = registerBlockEntity("hub_block",
                                                                                                HubBlockEntity::new,

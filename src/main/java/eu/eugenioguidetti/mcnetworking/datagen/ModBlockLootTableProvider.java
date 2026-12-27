@@ -29,6 +29,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider
     {
         dropSelf(ModBlocks.HOST_BLOCK);
         dropSelf(ModBlocks.SERVER_BLOCK);
+        dropSelf(ModBlocks.REDSTONE_SENSOR_BLOCK);
+        dropSelf(ModBlocks.REDSTONE_ACTUATOR_BLOCK);
         dropSelf(ModBlocks.HUB_BLOCK);
         dropSelf(ModBlocks.SWITCH_BLOCK);
         dropSelf(ModBlocks.ROUTER_BLOCK);

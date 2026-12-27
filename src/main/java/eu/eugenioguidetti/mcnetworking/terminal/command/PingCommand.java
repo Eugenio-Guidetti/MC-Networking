@@ -21,8 +21,7 @@ import org.jspecify.annotations.NonNull;
 public class PingCommand implements TerminalCommand
 {
     @Override
-    public void execute(@NonNull ConsoleSession session,
-                        String @NonNull [] args) throws ArrayIndexOutOfBoundsException, IllegalArgumentException
+    public void execute(@NonNull ConsoleSession session, String @NonNull [] args) throws RuntimeException
     {
         AbstractL3NetworkingBlockEntity l3NetEntity = (AbstractL3NetworkingBlockEntity) session.getDevice();
         Ipv4Address destIp = new Ipv4Address(args[1]);
@@ -60,8 +59,8 @@ public class PingCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.ping").getString();
+        return Component.translatable("mcnetworking.cli.command.description.ping");
     }
 }

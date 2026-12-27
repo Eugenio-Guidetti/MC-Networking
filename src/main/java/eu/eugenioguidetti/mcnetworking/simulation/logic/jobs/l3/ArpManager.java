@@ -196,8 +196,7 @@ public class ArpManager extends Job
             if (entry.getValue().tickDown())
             {
                 ConsoleSession session = TerminalCache.getOrCreateSession(netEntity).session();
-                session.sendError(String.format(Component.translatable("mcnetworking.cli.arp_request_timeout_format").getString(),
-                                                entry.getKey()));
+                session.sendError(Component.translatable("mcnetworking.cli.arp_request_timeout_format", entry.getKey()));
 
                 List<Ipv4Packet> pacchettiScartati = new ArrayList<>(entry.getValue().packets);
 

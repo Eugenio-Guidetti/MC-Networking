@@ -41,6 +41,8 @@ public class ModCreativeModeTabs
                                                                                      {
                                                                                          output.accept(ModBlocks.HOST_BLOCK);
                                                                                          output.accept(ModBlocks.SERVER_BLOCK);
+                                                                                         output.accept(ModBlocks.REDSTONE_SENSOR_BLOCK);
+                                                                                         output.accept(ModBlocks.REDSTONE_ACTUATOR_BLOCK);
                                                                                      });
 
     public static final CreativeModeTab NETWORK_DEVICES_TAB = registerModCreativeModeTab("network_devices",

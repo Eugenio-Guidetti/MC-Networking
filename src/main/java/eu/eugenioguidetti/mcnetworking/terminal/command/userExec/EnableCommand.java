@@ -31,9 +31,8 @@ public class EnableCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return String.format(Component.translatable("mcnetworking.cli.command.description.enable_format").getString(),
-                             TerminalMode.PRIV_EXEC);
+        return Component.translatable("mcnetworking.cli.command.description.enable_format", TerminalMode.PRIV_EXEC);
     }
 }

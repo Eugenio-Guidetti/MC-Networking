@@ -47,9 +47,7 @@ public class TraceRouteJob extends Job
     @Override
     protected void onStart()
     {
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.traceroute.title_format").getString(),
-                                         destIp,
-                                         DEFAULT_TTL));
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.traceroute.title_format", destIp, DEFAULT_TTL));
 
         super.onStart();
     }
@@ -152,7 +150,7 @@ public class TraceRouteJob extends Job
             }
             else
             {
-                session.sendOutput(Component.translatable("mcnetworking.cli.command.traceroute.timeout").getString());
+                session.sendOutput(Component.translatable("mcnetworking.cli.command.traceroute.timeout"));
             }
             // Reset per il prossimo hop
             this.currentHopIp = null;
@@ -180,7 +178,7 @@ public class TraceRouteJob extends Job
     @Override
     protected void onTerminate()
     {
-        session.sendOutput(Component.translatable("mcnetworking.cli.command.traceroute.trace_completed").getString());
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.traceroute.trace_completed"));
 
         super.onTerminate();
     }

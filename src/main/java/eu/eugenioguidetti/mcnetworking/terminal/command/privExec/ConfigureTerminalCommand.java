@@ -31,9 +31,8 @@ public class ConfigureTerminalCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return String.format(Component.translatable("mcnetworking.cli.command.description.configure_format").getString(),
-                             TerminalMode.GLOBAL_CONFIG);
+        return Component.translatable("mcnetworking.cli.command.description.configure_format", TerminalMode.GLOBAL_CONFIG);
     }
 }

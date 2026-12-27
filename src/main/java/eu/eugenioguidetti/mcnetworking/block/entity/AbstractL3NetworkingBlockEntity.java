@@ -9,9 +9,10 @@ Data: 01/08/2026
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.Job;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.jobs.l3.ArpManager;
 import eu.eugenioguidetti.mcnetworking.simulation.logic.protocol.IcmpManager;
+import eu.eugenioguidetti.mcnetworking.terminal.ConsoleSession;
 import eu.eugenioguidetti.mcnetworking.terminal.TerminalCache;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -23,7 +24,6 @@ import java.util.Optional;
  */
 public abstract class AbstractL3NetworkingBlockEntity extends NetworkingBlockEntity
 {
-    private boolean demoniAvviati = false;
     private int arpManagerJobId;
     protected final IcmpManager icmpManager;
 
@@ -36,25 +36,31 @@ public abstract class AbstractL3NetworkingBlockEntity extends NetworkingBlockEnt
 
 
     @Override
-    public void tickServer(Level level)
+    protected void onStart()
     {
-        // Avvio dei demoni, solo lato server (MC), solo dopo che il mondo è stato inizializzato
+        super.onStart();
 
-        super.tickServer(level);
-
-        if (!demoniAvviati)
+        ConsoleSession session = TerminalCache.getOrCreateSession(this).session();
+        try
         {
-            TerminalCache.getOrCreateSession(this);
-            startArpManager();
-
-            demoniAvviati = true;
+            avviaDemoni();
+        }
+        catch (RuntimeException e)
+        {
+            session.sendError(Component.translatable("mcnetworking.cli.couldnt_start_daemons"), e);
         }
     }
 
-    public void startArpManager()
+    protected void avviaDemoni() throws RuntimeException
+    {
+        avviaArpManager();
+    }
+
+    public void avviaArpManager() throws RuntimeException
     {
         arpManagerJobId = startJob(new ArpManager(this), false);
     }
+
 
     public Optional<ArpManager> getArpManager()
     {

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "mc-networking:item/host_block"
+    "layer0": "mc-networking:block/host_block"
   }
 }

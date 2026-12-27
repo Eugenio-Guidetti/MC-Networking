@@ -207,8 +207,7 @@ public class CableItem extends Item
         }
 
 
-        player.sendSystemMessage(Component.literal(String.format(Component.translatable("mcnetworking.cable.link_ended_format").getString(),
-                                                                 cableType.name())));
+        player.sendSystemMessage(Component.translatable("mcnetworking.cable.link_ended_format", cableType.name()));
         return InteractionResult.SUCCESS;
     }
 

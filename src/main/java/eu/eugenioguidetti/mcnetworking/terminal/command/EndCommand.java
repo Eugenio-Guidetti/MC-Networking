@@ -31,8 +31,8 @@ public class EndCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return String.format(Component.translatable("mcnetworking.cli.command.description.end_format").getString(), TerminalMode.USER_EXEC);
+        return Component.translatable("mcnetworking.cli.command.description.end_format", TerminalMode.USER_EXEC);
     }
 }

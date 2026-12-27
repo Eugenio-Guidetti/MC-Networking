@@ -89,7 +89,7 @@ public class ModClientCommands
         }
         catch (Exception e)
         {
-            String errore = String.format(Component.translatable("mcnetworking.cli.error_format").getString(), e.getMessage());
+            String errore = Component.translatable("mcnetworking.cli.error_format", e.getMessage()).toString();
             context.getSource().sendError(Component.literal(errore));
 
             return -1;
@@ -105,8 +105,9 @@ public class ModClientCommands
 
         if (!(level.getBlockEntity(pos) instanceof NetworkingBlockEntity netEntity))
         {
-            String errore = String.format(Component.translatable("mcnetworking.command.exporttopology.invalid_block_format").getString(),
-                                          pos.toShortString());
+            String errore = Component
+                    .translatable("mcnetworking.command.exporttopology.invalid_block_format", pos.toShortString())
+                    .getString();
             throw new IllegalStateException(errore);
         }
 

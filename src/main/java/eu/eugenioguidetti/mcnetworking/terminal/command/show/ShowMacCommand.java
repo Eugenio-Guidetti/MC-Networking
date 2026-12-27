@@ -21,8 +21,8 @@ public class ShowMacCommand implements TerminalCommand
     @Override
     public void execute(@NonNull ConsoleSession session, String @NonNull [] args)
     {
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.show.mac.output_format").getString(),
-                                         session.getSelectedInterface().getMacAddress().toString()));
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.show.mac.output_format",
+                                                  session.getSelectedInterface().getMacAddress().toString()));
     }
 
     @Override
@@ -32,9 +32,9 @@ public class ShowMacCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
 
-        return Component.translatable("mcnetworking.cli.command.description.show.mac").getString();
+        return Component.translatable("mcnetworking.cli.command.description.show.mac");
     }
 }

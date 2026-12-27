@@ -33,8 +33,8 @@ public class ShowArpCacheCommand implements TerminalCommand
         Optional<ArpManager> optionalArpManager = l3NetEntity.getArpManager();
         if (optionalArpManager.isEmpty())
         {
-            session.sendError(String.format(Component.translatable("mcnetworking.cli.command.jobs.daemon_not_running_format").getString(),
-                                            ArpManager.class.getSimpleName()));
+            session.sendError(Component.translatable("mcnetworking.cli.command.jobs.daemon_not_running_format",
+                                                     ArpManager.class.getSimpleName()));
 
             return;
         }
@@ -43,7 +43,7 @@ public class ShowArpCacheCommand implements TerminalCommand
 
         if (arpCache == null || arpCache.isEmpty())
         {
-            session.sendOutput(Component.translatable("mcnetworking.cli.command.show.arp_cache.empty").getString());
+            session.sendOutput(Component.translatable("mcnetworking.cli.command.show.arp_cache.empty"));
             return;
         }
 
@@ -55,13 +55,15 @@ public class ShowArpCacheCommand implements TerminalCommand
                                                                       .translatable("mcnetworking.cli.command.show.arp_cache.static")
                                                                       .getString() : Integer.toString(entry.getValue().getTicksRemaining());
 
-            sb.append(String.format(Component.translatable("mcnetworking.cli.command.show.arp_cache.row_format").getString(),
-                                    entry.getKey(),
-                                    entry.getValue().getTargetMac(),
-                                    ttl));
+            sb.append(Component
+                              .translatable("mcnetworking.cli.command.show.arp_cache.row_format",
+                                            entry.getKey(),
+                                            entry.getValue().getTargetMac(),
+                                            ttl)
+                              .getString());
         }
 
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.show.arp_cache.output_format").getString(), sb));
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.show.arp_cache.output_format", sb));
     }
 
     @Override
@@ -71,8 +73,8 @@ public class ShowArpCacheCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.show.arp_cache").getString();
+        return Component.translatable("mcnetworking.cli.command.description.show.arp_cache");
     }
 }

@@ -21,9 +21,9 @@ public class ShowPosCommand implements TerminalCommand
     @Override
     public void execute(@NonNull ConsoleSession session, String @NonNull [] args)
     {
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.show.pos.output_format").getString(),
-                                         session.getDevice().getLevel().dimension().identifier(),
-                                         session.getDevice().getBlockPos().toShortString()));
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.show.pos.output_format",
+                                                  session.getDevice().getLevel().dimension().identifier(),
+                                                  session.getDevice().getBlockPos().toShortString()));
     }
 
     @Override
@@ -33,8 +33,8 @@ public class ShowPosCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.show.pos").getString();
+        return Component.translatable("mcnetworking.cli.command.description.show.pos");
     }
 }

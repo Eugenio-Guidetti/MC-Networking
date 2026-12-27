@@ -62,9 +62,8 @@ public class InterfaceCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return String.format(Component.translatable("mcnetworking.cli.command.description.interface_format").getString(),
-                             TerminalMode.INTERFACE_CONFIG);
+        return Component.translatable("mcnetworking.cli.command.description.interface_format", TerminalMode.INTERFACE_CONFIG);
     }
 }

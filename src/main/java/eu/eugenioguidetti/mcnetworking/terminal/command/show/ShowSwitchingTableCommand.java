@@ -34,7 +34,7 @@ public class ShowSwitchingTableCommand implements TerminalCommand
 
         if (switchingTable == null || switchingTable.isEmpty())
         {
-            session.sendOutput(Component.translatable("mcnetworking.cli.command.show.switching_table.empty").getString());
+            session.sendOutput(Component.translatable("mcnetworking.cli.command.show.switching_table.empty"));
             return;
         }
 
@@ -42,13 +42,12 @@ public class ShowSwitchingTableCommand implements TerminalCommand
 
         for (var entry : switchingTable.entrySet())
         {
-            sb.append(String.format(Component.translatable("mcnetworking.cli.command.show.switching_table.row_format").getString(),
-                                    entry.getKey(),
-                                    entry.getValue()));
+            sb.append(Component
+                              .translatable("mcnetworking.cli.command.show.switching_table.row_format", entry.getKey(), entry.getValue())
+                              .getString());
         }
 
-        session.sendOutput(String.format(Component.translatable("mcnetworking.cli.command.show.switching_table.output_format").getString(),
-                                         sb));
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.show.switching_table.output_format", sb));
     }
 
     @Override
@@ -58,8 +57,8 @@ public class ShowSwitchingTableCommand implements TerminalCommand
     }
 
     @Override
-    public String getDescription(@NonNull ConsoleSession session)
+    public Component getDescription(@NonNull ConsoleSession session)
     {
-        return Component.translatable("mcnetworking.cli.command.description.show.switching_table").getString();
+        return Component.translatable("mcnetworking.cli.command.description.show.switching_table");
     }
 }
