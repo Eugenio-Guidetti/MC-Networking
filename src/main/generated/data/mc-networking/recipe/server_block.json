@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "mc-networking:chassis",
+    "I": "mc-networking:rj45_interface",
+    "M": "mc-networking:server_motherboard"
+  },
+  "pattern": [
+    "CIC",
+    "CMC",
+    "CCC"
+  ],
+  "result": {
+    "id": "mc-networking:server_block"
+  }
+}

@@ -19,7 +19,7 @@ import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jspecify.annotations.NonNull;
 
@@ -31,16 +31,21 @@ import org.jspecify.annotations.NonNull;
 public class ModModelProvider extends FabricModelProvider
 {
     private static final Material IRON_BLOCK = new Material(Identifier.withDefaultNamespace("block/iron_block"));
-    private static final Material RJ45_FACE = tex("rj45_face");
+    private static final Material RJ45_FACE = texBlock("rj45_face");
 
     public ModModelProvider(FabricPackOutput output)
     {
         super(output);
     }
 
-    private static @NonNull Material tex(String name)
+    private static @NonNull Material texBlock(String name)
     {
         return new Material(Identifier.fromNamespaceAndPath(MCNetworking.MOD_ID, "block/" + name));
+    }
+
+    private static @NonNull Material texItem(String name)
+    {
+        return new Material(Identifier.fromNamespaceAndPath(MCNetworking.MOD_ID, "item/" + name));
     }
 
     private static @NonNull TextureMapping deviceBottomTop(Material bottom, Material side, Material top)
@@ -62,27 +67,29 @@ public class ModModelProvider extends FabricModelProvider
     {
         // Hub, Switch, Router
         Identifier hubModel = ModelTemplates.CUBE_BOTTOM_TOP.create(ModBlocks.HUB_BLOCK,
-                                                                    deviceBottomTop(IRON_BLOCK, RJ45_FACE, tex("hub_block")),
+                                                                    deviceBottomTop(IRON_BLOCK, RJ45_FACE, texBlock("hub_block")),
                                                                     blockModelGenerators.modelOutput);
 
         Identifier switchModel = ModelTemplates.CUBE_BOTTOM_TOP.create(ModBlocks.SWITCH_BLOCK,
-                                                                       deviceBottomTop(IRON_BLOCK, RJ45_FACE, tex("switch_block")),
+                                                                       deviceBottomTop(IRON_BLOCK, RJ45_FACE, texBlock("switch_block")),
                                                                        blockModelGenerators.modelOutput);
 
         Identifier routerModel = ModelTemplates.CUBE_BOTTOM_TOP.create(ModBlocks.ROUTER_BLOCK,
-                                                                       deviceBottomTop(IRON_BLOCK, RJ45_FACE, tex("router_block")),
+                                                                       deviceBottomTop(IRON_BLOCK, RJ45_FACE, texBlock("router_block")),
                                                                        blockModelGenerators.modelOutput);
 
 
         // Host e Server
         Identifier hostModel = ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.create(ModBlocks.HOST_BLOCK,
-                                                                                orientableDevice(IRON_BLOCK, RJ45_FACE, tex("host_block")),
+                                                                                orientableDevice(IRON_BLOCK,
+                                                                                                 RJ45_FACE,
+                                                                                                 texBlock("host_block")),
                                                                                 blockModelGenerators.modelOutput);
 
         Identifier serverModel = ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.create(ModBlocks.SERVER_BLOCK,
                                                                                   orientableDevice(IRON_BLOCK,
                                                                                                    RJ45_FACE,
-                                                                                                   tex("server_block")),
+                                                                                                   texBlock("server_block")),
                                                                                   blockModelGenerators.modelOutput);
 
 
@@ -90,27 +97,29 @@ public class ModModelProvider extends FabricModelProvider
         Identifier sensor = ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.create(ModBlocks.REDSTONE_SENSOR_BLOCK,
                                                                              orientableDevice(IRON_BLOCK,
                                                                                               RJ45_FACE,
-                                                                                              tex("redstone_sensor_block")),
+                                                                                              texBlock("redstone_sensor_block")),
                                                                              blockModelGenerators.modelOutput);
 
         Identifier sensorPowered = ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.createWithSuffix(ModBlocks.REDSTONE_SENSOR_BLOCK,
                                                                                               "_powered",
                                                                                               orientableDevice(IRON_BLOCK,
                                                                                                                RJ45_FACE,
-                                                                                                               tex("redstone_sensor_block_powered")),
+                                                                                                               texBlock(
+                                                                                                                       "redstone_sensor_block_powered")),
                                                                                               blockModelGenerators.modelOutput);
 
         Identifier actuator = ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.create(ModBlocks.REDSTONE_ACTUATOR_BLOCK,
                                                                                orientableDevice(IRON_BLOCK,
                                                                                                 RJ45_FACE,
-                                                                                                tex("redstone_actuator_block")),
+                                                                                                texBlock("redstone_actuator_block")),
                                                                                blockModelGenerators.modelOutput);
 
         Identifier actuatorPowered = ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.createWithSuffix(ModBlocks.REDSTONE_ACTUATOR_BLOCK,
                                                                                                 "_powered",
                                                                                                 orientableDevice(IRON_BLOCK,
                                                                                                                  RJ45_FACE,
-                                                                                                                 tex("redstone_actuator_block_powered")),
+                                                                                                                 texBlock(
+                                                                                                                         "redstone_actuator_block_powered")),
                                                                                                 blockModelGenerators.modelOutput);
 
 
@@ -145,11 +154,11 @@ public class ModModelProvider extends FabricModelProvider
                                                              .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
     }
 
-    private static void generateFlatBlockItem(@NonNull ItemModelGenerators itemModelGenerators,
-                                              @NonNull Block block,
-                                              @NonNull Material texture)
+    private static void generateFlatItem(@NonNull ItemModelGenerators itemModelGenerators,
+                                         @NonNull ItemLike itemLike,
+                                         @NonNull Material texture)
     {
-        Item item = block.asItem();
+        Item item = itemLike.asItem();
         Identifier modelId = ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
                                                              new TextureMapping().put(TextureSlot.LAYER0, texture),
                                                              itemModelGenerators.modelOutput);
@@ -165,14 +174,24 @@ public class ModModelProvider extends FabricModelProvider
         itemModelGenerators.generateFlatItem(ModItems.FIBER_OPTIC_CABLE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.SCISSORS, ModelTemplates.FLAT_ITEM);
 
+        generateFlatItem(itemModelGenerators, ModItems.CHASSIS, IRON_BLOCK);
+        itemModelGenerators.generateFlatItem(ModItems.RJ45_INTERFACE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.FIBER_INTERFACE, ModelTemplates.FLAT_ITEM);
+
+        generateFlatItem(itemModelGenerators, ModItems.HUB_MOTHERBOARD, texItem("motherboard"));
+        generateFlatItem(itemModelGenerators, ModItems.SWITCH_MOTHERBOARD, texItem("motherboard"));
+        generateFlatItem(itemModelGenerators, ModItems.ROUTER_MOTHERBOARD, texItem("motherboard"));
+        generateFlatItem(itemModelGenerators, ModItems.HOST_MOTHERBOARD, texItem("motherboard"));
+        generateFlatItem(itemModelGenerators, ModItems.SERVER_MOTHERBOARD, texItem("motherboard"));
+
 
         // Texture 2D per gli item dei NetworkingBlockEntity
-        generateFlatBlockItem(itemModelGenerators, ModBlocks.HOST_BLOCK, tex("host_block"));
-        generateFlatBlockItem(itemModelGenerators, ModBlocks.SERVER_BLOCK, tex("server_block"));
-        generateFlatBlockItem(itemModelGenerators, ModBlocks.REDSTONE_SENSOR_BLOCK, tex("redstone_sensor_block"));
-        generateFlatBlockItem(itemModelGenerators, ModBlocks.REDSTONE_ACTUATOR_BLOCK, tex("redstone_actuator_block"));
-        generateFlatBlockItem(itemModelGenerators, ModBlocks.HUB_BLOCK, tex("hub_block"));
-        generateFlatBlockItem(itemModelGenerators, ModBlocks.SWITCH_BLOCK, tex("switch_block"));
-        generateFlatBlockItem(itemModelGenerators, ModBlocks.ROUTER_BLOCK, tex("router_block"));
+        generateFlatItem(itemModelGenerators, ModBlocks.HOST_BLOCK, texBlock("host_block"));
+        generateFlatItem(itemModelGenerators, ModBlocks.SERVER_BLOCK, texBlock("server_block"));
+        generateFlatItem(itemModelGenerators, ModBlocks.REDSTONE_SENSOR_BLOCK, texBlock("redstone_sensor_block"));
+        generateFlatItem(itemModelGenerators, ModBlocks.REDSTONE_ACTUATOR_BLOCK, texBlock("redstone_actuator_block"));
+        generateFlatItem(itemModelGenerators, ModBlocks.HUB_BLOCK, texBlock("hub_block"));
+        generateFlatItem(itemModelGenerators, ModBlocks.SWITCH_BLOCK, texBlock("switch_block"));
+        generateFlatItem(itemModelGenerators, ModBlocks.ROUTER_BLOCK, texBlock("router_block"));
     }
 }

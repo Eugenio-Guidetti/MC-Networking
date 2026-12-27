@@ -37,6 +37,14 @@ public class ModEnglishLangProvider extends FabricLanguageProvider
         translationBuilder.add(ModItems.COPPER_CROSSOVER_CABLE, "Copper Crossover Cable");
         translationBuilder.add(ModItems.FIBER_OPTIC_CABLE, "Fiber Optic Cable");
         translationBuilder.add(ModItems.SCISSORS, "Scissors");
+        translationBuilder.add(ModItems.CHASSIS, "Chassis");
+        translationBuilder.add(ModItems.RJ45_INTERFACE, "RJ45 Interface");
+        translationBuilder.add(ModItems.FIBER_INTERFACE, "Fiber Optic Interface");
+        translationBuilder.add(ModItems.HUB_MOTHERBOARD, "Hub Motherboard");
+        translationBuilder.add(ModItems.SWITCH_MOTHERBOARD, "Switch Motherboard");
+        translationBuilder.add(ModItems.ROUTER_MOTHERBOARD, "Router Motherboard");
+        translationBuilder.add(ModItems.HOST_MOTHERBOARD, "Host Motherboard");
+        translationBuilder.add(ModItems.SERVER_MOTHERBOARD, "Server Motherboard");
 
         translationBuilder.add("mcnetworking.cable.cancelled", "Link cancelled");
         translationBuilder.add("mcnetworking.cable.cancelled.already_connected", "Link cancelled: One interface is already connected");
@@ -72,6 +80,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider
         translationBuilder.add("itemGroup." + MCNetworking.MOD_ID + ".cables", "MCNetworking: Cables");
         translationBuilder.add("itemGroup." + MCNetworking.MOD_ID + ".end_devices", "MCNetworking: End Devices");
         translationBuilder.add("itemGroup." + MCNetworking.MOD_ID + ".network_devices", "MCNetworking: Network Devices");
+        translationBuilder.add("itemGroup." + MCNetworking.MOD_ID + ".crafting", "MCNetworking: Crafting");
 
 
         // --- Comandi ---

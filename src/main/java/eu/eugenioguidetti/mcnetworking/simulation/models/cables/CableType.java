@@ -9,7 +9,6 @@ Data: 26/05/2026
 import eu.eugenioguidetti.mcnetworking.item.ModItems;
 import net.minecraft.world.item.Item;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
 /**
  *
@@ -25,14 +24,14 @@ public record CableType(String name, int cableSpeed, ConnectorType connectorType
     public static final CableType COPPER_CROSSOVER = new CableType(COPPER_CROSSOVER_NAME, 5, ConnectorType.RJ45, 0x454545, 0.075f);
     public static final CableType FIBER_OPTIC = new CableType(FIBER_OPTIC_NAME, 15, ConnectorType.FIBER, 0x0023F5, 0.03f);
 
-    public static @Nullable CableType fromName(@NonNull String name)
+    public static CableType fromName(@NonNull String name)
     {
         return switch (name)
         {
             case COPPER_STRAIGHT_NAME -> COPPER_STRAIGHT;
             case COPPER_CROSSOVER_NAME -> COPPER_CROSSOVER;
             case FIBER_OPTIC_NAME -> FIBER_OPTIC;
-            default -> null;
+            default -> throw new IllegalArgumentException();
         };
     }
 

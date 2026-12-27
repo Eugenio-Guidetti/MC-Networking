@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "G": "minecraft:gold_block",
-    "I": "minecraft:iron_block",
-    "T": "minecraft:redstone_block"
+    "C": "mc-networking:chassis",
+    "I": "mc-networking:rj45_interface",
+    "M": "mc-networking:router_motherboard"
   },
   "pattern": [
-    "IGI",
-    "GTG",
-    "IGI"
+    "CIC",
+    "IMI",
+    "CIC"
   ],
   "result": {
     "id": "mc-networking:router_block"

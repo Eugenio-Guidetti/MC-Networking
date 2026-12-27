@@ -6,6 +6,8 @@ Cognome: Guidetti
 Data: 26/05/2026
  */
 
+import org.jspecify.annotations.NonNull;
+
 /**
  *
  * @author Eugenio Guidetti
@@ -18,13 +20,13 @@ public record ConnectorType(String name)
     public static final ConnectorType RJ45 = new ConnectorType(RJ45_NAME);
     public static final ConnectorType FIBER = new ConnectorType(FIBER_NAME);
 
-    public static ConnectorType fromName(String name)
+    public static ConnectorType fromName(@NonNull String name)
     {
         return switch (name)
         {
             case RJ45_NAME -> RJ45;
             case FIBER_NAME -> FIBER;
-            default -> null;
+            default -> throw new IllegalArgumentException();
         };
     }
 }

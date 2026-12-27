@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "minecraft:glass",
+    "H": "minecraft:honeycomb",
+    "P": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "HBH",
+    "HPH",
+    "HHH"
+  ],
+  "result": {
+    "id": "mc-networking:fiber_interface"
+  }
+}

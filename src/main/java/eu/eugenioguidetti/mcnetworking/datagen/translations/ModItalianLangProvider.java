@@ -36,6 +36,13 @@ public class ModItalianLangProvider extends FabricLanguageProvider
         translationBuilder.add(ModItems.COPPER_CROSSOVER_CABLE, "Cavo di Rame Crossover");
         translationBuilder.add(ModItems.FIBER_OPTIC_CABLE, "Cavo in Fibra Ottica");
         translationBuilder.add(ModItems.SCISSORS, "Forbici");
+        translationBuilder.add(ModItems.RJ45_INTERFACE, "Interfaccia RJ45");
+        translationBuilder.add(ModItems.FIBER_INTERFACE, "Interfaccia per Fibra Ottica");
+        translationBuilder.add(ModItems.HUB_MOTHERBOARD, "Scheda Madre per Hub");
+        translationBuilder.add(ModItems.SWITCH_MOTHERBOARD, "Scheda Madre per Switch");
+        translationBuilder.add(ModItems.ROUTER_MOTHERBOARD, "Scheda Madre per Router");
+        translationBuilder.add(ModItems.HOST_MOTHERBOARD, "Scheda Madre per Host");
+        translationBuilder.add(ModItems.SERVER_MOTHERBOARD, "Scheda Madre per Server");
 
         translationBuilder.add("mcnetworking.cable.cancelled", "Collegamento annullato");
         translationBuilder.add("mcnetworking.cable.cancelled.already_connected", "Collegamento annullato: Un'interfaccia è già collegata");

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mc-networking:item/rj45_interface"
+  }
+}

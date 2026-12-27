@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "H": "minecraft:honeycomb",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "I I",
+    " I ",
+    "H H"
+  ],
+  "result": {
+    "id": "mc-networking:scissors"
+  }
+}

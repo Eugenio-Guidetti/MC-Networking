@@ -54,6 +54,20 @@ public class ModCreativeModeTabs
                                                                                              output.accept(ModBlocks.ROUTER_BLOCK);
                                                                                          });
 
+    public static final CreativeModeTab CRAFTING_TAB = registerModCreativeModeTab("crafting",
+                                                                                  ModItems.RJ45_INTERFACE,
+                                                                                  (parameters, output) ->
+                                                                                  {
+                                                                                      output.accept(ModItems.CHASSIS);
+                                                                                      output.accept(ModItems.RJ45_INTERFACE);
+                                                                                      output.accept(ModItems.FIBER_INTERFACE);
+                                                                                      output.accept(ModItems.HUB_MOTHERBOARD);
+                                                                                      output.accept(ModItems.SWITCH_MOTHERBOARD);
+                                                                                      output.accept(ModItems.ROUTER_MOTHERBOARD);
+                                                                                      output.accept(ModItems.HOST_MOTHERBOARD);
+                                                                                      output.accept(ModItems.SERVER_MOTHERBOARD);
+                                                                                  });
+
     private static @NonNull CreativeModeTab registerModCreativeModeTab(String name,
                                                                        ItemLike icon,
                                                                        CreativeModeTab.DisplayItemsGenerator displayItems)

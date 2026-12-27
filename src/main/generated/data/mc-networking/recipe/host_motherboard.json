@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_ingot",
+    "K": "minecraft:comparator",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "RCR",
+    "GKG",
+    "RGR"
+  ],
+  "result": {
+    "id": "mc-networking:host_motherboard"
+  }
+}

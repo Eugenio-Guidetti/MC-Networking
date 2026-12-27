@@ -15,6 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.Function;
 
@@ -38,12 +39,26 @@ public class ModItems
 
     public static final Item SCISSORS = registerItem("scissors", Item::new, new Item.Properties());
 
-    public static ResourceKey<Item> getRK(Item item)
+    public static final Item RJ45_INTERFACE = registerItem("rj45_interface", Item::new, new Item.Properties());
+    public static final Item FIBER_INTERFACE = registerItem("fiber_interface", Item::new, new Item.Properties());
+
+    public static final Item HUB_MOTHERBOARD = registerItem("hub_motherboard", Item::new, new Item.Properties());
+    public static final Item SWITCH_MOTHERBOARD = registerItem("switch_motherboard", Item::new, new Item.Properties());
+    public static final Item ROUTER_MOTHERBOARD = registerItem("router_motherboard", Item::new, new Item.Properties());
+    public static final Item HOST_MOTHERBOARD = registerItem("host_motherboard", Item::new, new Item.Properties());
+    public static final Item SERVER_MOTHERBOARD = registerItem("server_motherboard", Item::new, new Item.Properties());
+
+    public static final Item CHASSIS = registerItem("chassis", Item::new, new Item.Properties());
+
+
+    public static @NonNull ResourceKey<Item> getRK(Item item)
     {
         return BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow();
     }
 
-    private static Item registerItem(String name, Function<Item.Properties, Item> function, Item.Properties settings)
+    private static @NonNull Item registerItem(String name,
+                                              @NonNull Function<Item.Properties, Item> function,
+                                              Item.@NonNull Properties settings)
     {
         return Registry.register(BuiltInRegistries.ITEM,
                                  Identifier.fromNamespaceAndPath(MCNetworking.MOD_ID, name),

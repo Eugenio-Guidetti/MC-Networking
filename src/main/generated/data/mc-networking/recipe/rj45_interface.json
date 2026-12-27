@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_ingot",
+    "H": "minecraft:honeycomb"
+  },
+  "pattern": [
+    "HGH",
+    "HCH",
+    "HHH"
+  ],
+  "result": {
+    "id": "mc-networking:rj45_interface"
+  }
+}

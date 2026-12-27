@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "R": "minecraft:redstone",
+    "S": "mc-networking:server_block"
+  },
+  "pattern": [
+    "RSR"
+  ],
+  "result": {
+    "id": "mc-networking:redstone_actuator_block"
+  }
+}
