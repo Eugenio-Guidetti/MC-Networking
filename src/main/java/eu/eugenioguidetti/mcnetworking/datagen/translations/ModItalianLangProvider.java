@@ -179,6 +179,8 @@ public class ModItalianLangProvider extends FabricLanguageProvider
         translationBuilder.add("mcnetworking.cli.command.curl.received_invalid_payload_format", "Ricevuto payload invalido: %s\n");
         translationBuilder.add("mcnetworking.cli.command.curl.connection_closed", "Connessione chiusa\n");
 
+        translationBuilder.add("mcnetworking.cli.command.http_server_started_format", "Server HTTP avviato sulla porta: %s \n");
+
         translationBuilder.add("mcnetworking.cli.command.description.help",
                                "help Mostra i comandi disponibili\nhelp <comando> Mostra come usare il comando specificato\n");
         translationBuilder.add("mcnetworking.cli.command.description.no", "no <comando> annulla il comando specificato\n");

@@ -11,10 +11,10 @@ network cables used to physically link the devices.
 
 ![Network devices and cables](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/1.png)
 
-By interacting with a networking device, it is possible to configure and diagnose it thanks to a custom CLI, emulated
+By interacting with a networking device, it is possible to use and configure it thanks to a custom CLI, emulated
 within the game interface.
 
-![CLI terminal](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/2.png)
+![Traceroute command](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/traceroute.png)
 
 ### Current Features
 
@@ -24,18 +24,21 @@ The project is still under development. As of now, the following has been implem
     * `Hub`
     * `Switch`
     * `Router`
-    * `Host`  (The end devices, currently simulated up to ISO/OSI layer 3)
 
 
-* **Networking engine:**
-    * Simulated server synchronised packet forwarding, with interfaces’ exit queues and transmission and propagation
-      times.
-    * Encapsulation and decapsulation of the payloads between layers.
+* **End devices:**
+    * `Host`
+    * `Server`
+    * `RedstoneSensor`
+    * `RedstoneActuator`
 
 
 * **Protocols:**
-    * `ARP` for MAC addresses resolution.
+    * `ARP`
     * `ICMP`
+    * `TCP`
+    * `UDP`
+    * `HTTP 1.0`
 
 
 * **Main CLI commands:**
@@ -44,12 +47,13 @@ The project is still under development. As of now, the following has been implem
     * `ip`: to configure the network interfaces' addresses and the default gateways on the hosts.
     * `show`: to inspect configurations, ARP caches and routes.
     * `ping` and `traceroute`: to diagnose your networks.
+    * `curl`: to send HTTP requests
 
 
 * **WebUI:**
     * Interact with the in-game network devices from your browser through a WebUI
 
-![Traceroute command](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/traceroute.png)
+![Curl command](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/curl.png)
 
 ### Download
 
@@ -72,10 +76,10 @@ La mod introduce nel gioco base nuovi blocchi, che rappresentano i veri e propri
 
 ![Apparati di rete e cavi](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/1.png)
 
-Interagendo con un apparato è possibile configurarlo e diagnosticarlo tramite una CLI custom, emulata direttamente
+Interagendo con un apparato è possibile utilizzarlo e configurarlo tramite una CLI custom, emulata direttamente
 nell'interfaccia di gioco.
 
-![Terminale CLI](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/2.png)
+![Command traceroute](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/traceroute.png)
 
 ### Funzionalità Attuali
 
@@ -85,18 +89,21 @@ Il progetto è ancora in fase di sviluppo. Al momento sono stati implementati:
     * `Hub`
     * `Switch`
     * `Router`
-    * `Host`  (Dispositivi finali, attualmente simulati fino al layer ISO/OSI 3)
 
 
-* **Motore di Rete:**
-    * Simulazione dell'inoltro dei pacchetti sincronizzata con il server, con code di uscita sulle interfacce e tempi di
-      trasmissione e propagazione.
-    * Incapsulamento e decapsulamento dei payload tra i vari layer.
+* **Dispositivi finali:**
+    * `Host`
+    * `Server`
+    * `RedstoneSensor`
+    * `RedstoneActuator`
 
 
 * **Protocolli:**
-    * `ARP` per la risoluzione degli indirizzi MAC.
+    * `ARP`
     * `ICMP`
+    * `TCP`
+    * `UDP`
+    * `HTTP 1.0`
 
 
 * **Comandi CLI principali:**
@@ -105,12 +112,13 @@ Il progetto è ancora in fase di sviluppo. Al momento sono stati implementati:
     * `ip`: per configurare gli indirizzi delle interfacce e i default gateway sugli host.
     * `show`: per ispezionare le configurazioni, la cache ARP e le rotte.
     * `ping` e `traceroute`: per diagnosticare le reti.
+    * `curl`: per inviare richieste HTTP
 
 
 * **WebUI:**
     * Interagisci con gli apparati di rete del gioco dal browser tramite una WebUI
 
-![Comando traceroute](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/traceroute.png)
+![Comando curl](https://raw.githubusercontent.com/Eugenio-Guidetti/MC-Networking/refs/heads/master/screenshots/curl.png)
 
 ### Download
 

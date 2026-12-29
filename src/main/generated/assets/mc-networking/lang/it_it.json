@@ -63,6 +63,7 @@
   "mcnetworking.cli.command.description.show.routing_table": "show routing_table Mostra la tabella di routing dell'apparato\n",
   "mcnetworking.cli.command.description.show.switching_table": "show switching_table Mostra la tabella di switching dell'apparato\n",
   "mcnetworking.cli.command.description.traceroute": "traceroute <ip_destinazione> [invii_per_hop] Calcola la rotta per raggiungere l'indirizzo ip specificato\n",
+  "mcnetworking.cli.command.http_server_started_format": "Server HTTP avviato sulla porta: %s \n",
   "mcnetworking.cli.command.interface_not_found_format": "Interfaccia: %s non trovata",
   "mcnetworking.cli.command.invalid_default_gateway_format": "Default gateway non valido: %s",
   "mcnetworking.cli.command.invalid_interface_ip_address_format": "Non puoi assegnare questo indirizzo ad un'interfaccia: %s",

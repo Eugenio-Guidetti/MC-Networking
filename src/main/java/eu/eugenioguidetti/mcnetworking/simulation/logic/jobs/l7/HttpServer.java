@@ -12,6 +12,7 @@ import eu.eugenioguidetti.mcnetworking.simulation.logic.protocol.TcpConnection;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.NetworkPayload;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpReply;
 import eu.eugenioguidetti.mcnetworking.simulation.models.protocol.l7.HttpRequest;
+import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
@@ -68,7 +69,7 @@ public class HttpServer extends TcpL4Job
     {
         super.onL4Start();
 
-        session.sendOutput("Server HTTP avviato sulla porta: " + getLocalPort() + "\n");
+        session.sendOutput(Component.translatable("mcnetworking.cli.command.http_server_started_format", getLocalPort()));
     }
 
     @Override

@@ -6,12 +6,13 @@ Cognome: Guidetti
 Data: 22/12/2026
  */
 
+import eu.eugenioguidetti.mcnetworking.block.custom.HostBlock;
 import eu.eugenioguidetti.mcnetworking.block.custom.ServerBlock;
 import eu.eugenioguidetti.mcnetworking.block.entity.ServerBlockEntity;
 import eu.eugenioguidetti.mcnetworking.block.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,14 +49,22 @@ public class RedstoneActuatorBlock extends ServerBlock
     }
 
     @Override
-    protected boolean isSignalSource(@NonNull BlockState state)
+    protected boolean hasAnalogOutputSignal(@NonNull BlockState state)
     {
         return true;
     }
 
     @Override
-    protected int getSignal(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull Direction direction)
+    protected int getAnalogOutputSignal(@NonNull BlockState state,
+                                        @NonNull Level level,
+                                        @NonNull BlockPos pos,
+                                        @NonNull Direction direction)
     {
+        if (direction == state.getValue(HostBlock.HORIZONTAL_FACING))
+        {
+            return 0;
+        }
+
         return state.getValue(POWER);
     }
 }

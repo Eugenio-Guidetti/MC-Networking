@@ -70,6 +70,7 @@
   "mcnetworking.cli.command.description.show.routing_table": "show routing_table Shows the device's routing table\n",
   "mcnetworking.cli.command.description.show.switching_table": "show switching_table Shows the device's switching table\n",
   "mcnetworking.cli.command.description.traceroute": "traceroute <dest_ip> [resends_per_hop] Traces the route to reach the specified ip address\n",
+  "mcnetworking.cli.command.http_server_started_format": "HTTP server started on port: %s \n",
   "mcnetworking.cli.command.interface_not_found_format": "Interface: %s not found",
   "mcnetworking.cli.command.invalid_default_gateway_format": "Invalid default gateway: %s",
   "mcnetworking.cli.command.invalid_interface_ip_address_format": "Can't assign this ip address to an interface: %s",
