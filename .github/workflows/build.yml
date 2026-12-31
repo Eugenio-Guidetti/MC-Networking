@@ -72,6 +72,8 @@ jobs:
         with:
           modrinth-id: 'PsNb5dTq'
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: '1923077'
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: build/libs/*.jar
           name: ${{ github.ref_name }} - MC-Networking
           version: ${{ github.ref_name }}
