@@ -20,7 +20,7 @@ import eu.eugenioguidetti.mcnetworking.terminal.TerminalCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -501,7 +501,7 @@ public abstract class NetworkingBlockEntity extends BlockEntity implements Netwo
 
     // Prepara i dati da inserire nel pacchetto
     @Override
-    public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries)
+    public @NonNull CompoundTag getUpdateTag(HolderGetter.@NonNull Provider registries)
     {
         return this.saveCustomOnly(registries);
     }

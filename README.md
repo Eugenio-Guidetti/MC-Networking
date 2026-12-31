@@ -57,7 +57,8 @@ The project is still under development. As of now, the following has been implem
 
 ### Download
 
-The mod is available for download on [Modrinth](https://modrinth.com/mod/mc-networking) or from
+The mod is available for download on [Modrinth](https://modrinth.com/mod/mc-networking)
+and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mc-networking) or from
 the [GitHub repository.](https://github.com/Eugenio-Guidetti/MC-Networking/)
 
 ---
@@ -122,5 +123,6 @@ Il progetto è ancora in fase di sviluppo. Al momento sono stati implementati:
 
 ### Download
 
-È possibile scaricare la mod su [Modrinth](https://modrinth.com/mod/mc-networking) o
+È possibile scaricare la mod su [Modrinth](https://modrinth.com/mod/mc-networking)
+e [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mc-networking) o
 dalla [repository GitHub.](https://github.com/Eugenio-Guidetti/MC-Networking/)

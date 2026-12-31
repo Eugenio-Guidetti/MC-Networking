@@ -6,20 +6,13 @@ Cognome: Guidetti
 Data: 31/05/2026
  */
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-import com.mojang.blaze3d.vertex.MeshData;
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.*;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
-import com.mojang.renderpearl.api.pipeline.IndexType;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.renderpearl.api.pipeline.*;
 import eu.eugenioguidetti.mcnetworking.MCNetworking;
 import eu.eugenioguidetti.mcnetworking.Utils;
 import eu.eugenioguidetti.mcnetworking.simulation.models.cables.CableType;
@@ -28,11 +21,11 @@ import eu.eugenioguidetti.mcnetworking.terminal.gui.ClientCommandHistoryCache;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-import net.minecraft.client.Minecraft;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderPassRenderContext;
+import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.MappableRingBuffer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
@@ -46,8 +39,9 @@ import org.joml.Vector4f;
 import org.jspecify.annotations.NonNull;
 import org.lwjgl.system.MemoryUtil;
 
-import java.nio.ByteBuffer;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static eu.eugenioguidetti.mcnetworking.GlobalConstants.CABLES_TENSION;
@@ -58,12 +52,19 @@ import static eu.eugenioguidetti.mcnetworking.GlobalConstants.CABLES_TENSION;
  */
 public class CablesRenderPipeline
 {
-    private static final RenderPipeline CABLES_PIPELINE = RenderPipelines.register(RenderPipeline
-                                                                                           .builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
-                                                                                           .withLocation(Identifier.fromNamespaceAndPath(
-                                                                                                   MCNetworking.MOD_ID,
-                                                                                                   "pipeline/cables_solid"))
-                                                                                           .build());
+    private static final RenderPipeline CABLES_PIPELINE = RenderPipeline
+            .builder(RenderPipelines.GLOBALS_SNIPPET)
+            .withLocation(Identifier.fromNamespaceAndPath(MCNetworking.MOD_ID, "pipeline/cables_solid"))
+            .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+            .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+            .withVertexShader("core/position_color")
+            .withFragmentShader("core/position_color")
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            .withCull(false)
+            .withColorTargetState(ColorTargetState.DEFAULT)
+            .withDepthStencilState(DepthStencilState.DEFAULT)
+            .build();
     private static final Map<CableKey, CableRenderState> activeCables = new ConcurrentHashMap<>();
     private static final List<CableRenderState> extractedCableStates = new ArrayList<>();
     private static final ByteBufferBuilder ALLOCATOR = new ByteBufferBuilder(RenderType.SMALL_BUFFER_SIZE);
@@ -71,9 +72,10 @@ public class CablesRenderPipeline
     private static final Vector3f MODEL_OFFSET = new Vector3f();
     private static final Matrix4f TEXTURE_MATRIX = new Matrix4f();
     private static CablesRenderPipeline instance;
+    private final PoseStack poseStack = new PoseStack();
     private BufferBuilder buffer;
     private MappableRingBuffer vertexBuffer;
-    private MappableRingBuffer indexBuffer;
+    private boolean needsBufferRotate;
 
 
     public CablesRenderPipeline()
@@ -172,69 +174,50 @@ public class CablesRenderPipeline
         activeCables.clear();
     }
 
-    private void draw(Minecraft client,
+    private void draw(@NonNull RenderPass renderPass,
                       @NonNull RenderPipeline pipeline,
                       MeshData builtBuffer,
-                      MeshData.DrawState drawParameters,
-                      GpuBuffer vertices,
-                      VertexFormat format)
+                      MeshData.@NonNull DrawState drawParameters,
+                      @NonNull GpuBuffer vertices,
+                      @NonNull VertexFormat format)
     {
-        GpuBuffer indices;
-        IndexType indexType;
-
-        if (pipeline.getPrimitiveTopology() == PrimitiveTopology.QUADS)
+        try (builtBuffer)
         {
-            // Sort the quads if there is translucency
-            builtBuffer.sortQuads(ALLOCATOR, RenderSystem.getProjectionType().vertexSorting());
-            indices = this.uploadIndices(builtBuffer.indexBuffer());
-            indexType = builtBuffer.drawState().indexType();
-        }
-        else
-        {
-            // Use the general shape index buffer for non-quad draw modes
             RenderSystem.AutoStorageIndexBuffer shapeIndexBuffer = RenderSystem.getSequentialBuffer(pipeline.getPrimitiveTopology());
-            indices = shapeIndexBuffer.getBuffer(drawParameters.indexCount());
-            indexType = shapeIndexBuffer.type();
-        }
+            GpuBuffer indices = shapeIndexBuffer.getBuffer(drawParameters.indexCount());
+            IndexType indexType = shapeIndexBuffer.type();
 
-        int vertexBufferSize = drawParameters.vertexCount() * format.getVertexSize();
+            int vertexBufferSize = drawParameters.vertexCount() * format.getVertexSize();
 
-        // Actually execute the draw
-        GpuBufferSlice dynamicTransforms = RenderSystem
-                .getDynamicUniforms()
-                .writeTransform(RenderSystem.getModelViewMatrixCopy(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
-        try (RenderPass renderPass = RenderSystem
-                .getDevice()
-                .createCommandEncoder()
-                .createRenderPass(() -> MCNetworking.MOD_ID + " cables render pipeline rendering",
-                                  client.gameRenderer.mainRenderTarget().getColorTextureView(),
-                                  Optional.empty(),
-                                  client.gameRenderer.mainRenderTarget().getDepthTextureView(),
-                                  OptionalDouble.empty()))
-        {
+            GpuBufferSlice dynamicTransforms = RenderSystem
+                    .getDynamicUniforms()
+                    .writeTransform(RenderSystem.getModelViewMatrixCopy(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
+
+            RenderPassLayout.Subpass subpass = renderPass.activeSubpass();
+
             // Recupera la pipeline compilata dalla cache di RenderSystem
-            CompiledRenderPipeline compiledPipeline = RenderSystem.getCompiledPipeline(pipeline);
+            CompiledRenderPipeline compiledPipeline = RenderSystem.getCompiledPipeline(pipeline, subpass);
             renderPass.setPipeline(compiledPipeline);
 
             RenderSystem.bindDefaultUniforms(renderPass);
             renderPass.setUniform("DynamicTransforms", dynamicTransforms);
 
-            // Bind texture if applicable:
-            // Sampler0 is used for texture inputs in vertices
-            // renderPass.bindTexture("Sampler0", textureSetup.texure0(), textureSetup.sampler0());
-
-            // setVertexBuffer ora vuole una GpuBufferSlice, non più una GpuBuffer "grezza"
             renderPass.setVertexBuffer(0, vertices.slice(0, vertexBufferSize));
             renderPass.setIndexBuffer(indices, indexType);
 
             renderPass.drawIndexed(drawParameters.indexCount(), 1, 0, 0, 0);
         }
-
-        builtBuffer.close();
     }
 
+    @SuppressWarnings("resource")
     private void extractCables(LevelExtractionContext context)
     {
+        if (this.needsBufferRotate && this.vertexBuffer != null)
+        {
+            this.vertexBuffer.rotate();
+            this.needsBufferRotate = false;
+        }
+
         extractedCableStates.clear();
         for (var entry : activeCables.entrySet())
         {
@@ -248,34 +231,33 @@ public class CablesRenderPipeline
     }
 
     // :::custom-pipelines:drawing-phase
-    private void renderAndDrawCables(LevelRenderContext context)
+    private void renderAndDrawCables(LevelRenderPassRenderContext context)
     {
         this.renderCables(context);
         if (this.buffer != null)
         {
-            this.executeDrawCall(Minecraft.getInstance(), CABLES_PIPELINE);
+            this.executeDrawCall(context.renderPass(), CABLES_PIPELINE);
         }
     }
 
-    private void renderCables(LevelRenderContext context)
+    private void renderCables(LevelRenderPassRenderContext context)
     {
         if (extractedCableStates.isEmpty())
         {
             return;
         }
 
-        PoseStack matrices = context.poseStack();
         Vec3 camera = context.levelState().cameraRenderState.pos;
 
-        matrices.pushPose();
-        matrices.translate(-camera.x, -camera.y, -camera.z);
+        this.poseStack.setIdentity();
+        this.poseStack.translate(-camera.x, -camera.y, -camera.z);
 
         if (this.buffer == null)
         {
             this.buffer = new BufferBuilder(ALLOCATOR, PrimitiveTopology.QUADS, CABLES_PIPELINE.getVertexFormatBinding(0));
         }
 
-        Matrix4fc positionMatrix = matrices.last().pose();
+        Matrix4fc positionMatrix = this.poseStack.last().pose();
 
         for (CableRenderState cable : extractedCableStates)
         {
@@ -315,102 +297,48 @@ public class CablesRenderPipeline
                 Vector3f right = new Vector3f(dir).cross(up).normalize().mul(cable.lineWidthMult);
                 up = new Vector3f(right).cross(dir).normalize().mul(cable.lineWidthMult);
 
-                Vector3f normalUp = new Vector3f(up).normalize();
-                Vector3f normalRight = new Vector3f(right).normalize();
-
-                // Faccia Verticale
-                addQuad(positionMatrix,
-                        matrices,
-                        r,
-                        g,
-                        b,
-                        a,
-                        new Vector3f(renderPrev).add(up),
-                        new Vector3f(renderPrev).sub(up),
-                        new Vector3f(renderCurrent).sub(up),
-                        new Vector3f(renderCurrent).add(up),
-                        normalRight);
-
-                addQuad(positionMatrix,
-                        matrices,
-                        r,
-                        g,
-                        b,
-                        a,
-                        new Vector3f(renderPrev).add(up),
-                        new Vector3f(renderCurrent).add(up),
-                        new Vector3f(renderCurrent).sub(up),
-                        new Vector3f(renderPrev).sub(up),
-                        new Vector3f(normalRight).negate());
-
-                // Faccia Orizzontale
-                addQuad(positionMatrix,
-                        matrices,
-                        r,
-                        g,
-                        b,
-                        a,
-                        new Vector3f(renderPrev).add(right),
-                        new Vector3f(renderPrev).sub(right),
-                        new Vector3f(renderCurrent).sub(right),
-                        new Vector3f(renderCurrent).add(right),
-                        normalUp);
-
-                addQuad(positionMatrix,
-                        matrices,
-                        r,
-                        g,
-                        b,
-                        a,
-                        new Vector3f(renderPrev).add(right),
-                        new Vector3f(renderCurrent).add(right),
-                        new Vector3f(renderCurrent).sub(right),
-                        new Vector3f(renderPrev).sub(right),
-                        new Vector3f(normalUp).negate());
+                // Faccia Verticale e Orizzontale
+                addQuad(positionMatrix, r, g, b, a, renderPrev, renderCurrent, up);
+                addQuad(positionMatrix, r, g, b, a, renderPrev, renderCurrent, right);
 
                 prevPoint = currentPoint;
             }
         }
-
-        matrices.popPose();
     }
 
     private void addQuad(Matrix4fc positionMatrix,
-                         @NonNull PoseStack matrices,
                          int r,
                          int g,
                          int b,
                          int a,
-                         @NonNull Vector3f v1,
-                         @NonNull Vector3f v2,
-                         @NonNull Vector3f v3,
-                         @NonNull Vector3f v4,
-                         @NonNull Vector3f normal)
+                         @NonNull Vector3f renderPrev,
+                         @NonNull Vector3f renderCurrent,
+                         @NonNull Vector3f halfWidthVec)
     {
-        PoseStack.Pose last = matrices.last();
-        this.buffer.addVertex(positionMatrix, v1.x, v1.y, v1.z).setColor(r, g, b, a).setNormal(last, normal.x, normal.y, normal.z);
-        this.buffer.addVertex(positionMatrix, v2.x, v2.y, v2.z).setColor(r, g, b, a).setNormal(last, normal.x, normal.y, normal.z);
-        this.buffer.addVertex(positionMatrix, v3.x, v3.y, v3.z).setColor(r, g, b, a).setNormal(last, normal.x, normal.y, normal.z);
-        this.buffer.addVertex(positionMatrix, v4.x, v4.y, v4.z).setColor(r, g, b, a).setNormal(last, normal.x, normal.y, normal.z);
+        Vector3f v1 = new Vector3f(renderPrev).add(halfWidthVec);
+        Vector3f v2 = new Vector3f(renderPrev).sub(halfWidthVec);
+        Vector3f v3 = new Vector3f(renderCurrent).sub(halfWidthVec);
+        Vector3f v4 = new Vector3f(renderCurrent).add(halfWidthVec);
+
+        this.buffer.addVertex(positionMatrix, v1.x, v1.y, v1.z).setColor(r, g, b, a);
+        this.buffer.addVertex(positionMatrix, v2.x, v2.y, v2.z).setColor(r, g, b, a);
+        this.buffer.addVertex(positionMatrix, v3.x, v3.y, v3.z).setColor(r, g, b, a);
+        this.buffer.addVertex(positionMatrix, v4.x, v4.y, v4.z).setColor(r, g, b, a);
     }
 
-    private void executeDrawCall(Minecraft client, @SuppressWarnings("SameParameterValue") RenderPipeline pipeline)
+    private void executeDrawCall(@NonNull RenderPass renderPass, @SuppressWarnings("SameParameterValue") @NonNull RenderPipeline pipeline)
     {
         // Build the buffer
         MeshData builtBuffer = this.buffer.buildOrThrow();
         MeshData.DrawState drawParameters = builtBuffer.drawState();
-        VertexFormat format = drawParameters.format();
+        VertexFormat format = pipeline.getVertexFormatBinding(0);
 
         GpuBuffer vertices = this.upload(drawParameters, format, builtBuffer);
 
-        this.draw(client, pipeline, builtBuffer, drawParameters, vertices, format);
+        this.draw(renderPass, pipeline, builtBuffer, drawParameters, vertices, format);
 
-        // Rotate the vertex/index buffers so we are less likely to use buffers that the GPU is using
-        this.vertexBuffer.rotate();
-        if (this.indexBuffer != null)
-        {
-            this.indexBuffer.rotate();
-        }
+        // Rotate the vertex buffer so we are less likely to use a buffer that the GPU is using
+        this.needsBufferRotate = true;
         this.buffer = null;
     }
 
@@ -433,8 +361,6 @@ public class CablesRenderPipeline
         }
 
         // Copy vertex data into the vertex buffer
-        CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-
         try (GpuBufferSlice.MappedView mappedView = this.vertexBuffer
                 .currentBuffer()
                 .slice(0, builtBuffer.vertexBuffer().remaining())
@@ -444,32 +370,6 @@ public class CablesRenderPipeline
         }
 
         return this.vertexBuffer.currentBuffer();
-    }
-
-    private @NonNull GpuBuffer uploadIndices(@NonNull ByteBuffer indexData)
-    {
-        int indexBufferSize = indexData.remaining();
-
-        if (this.indexBuffer == null || this.indexBuffer.size() < indexBufferSize)
-        {
-            if (this.indexBuffer != null)
-            {
-                this.indexBuffer.close();
-            }
-
-            this.indexBuffer = new MappableRingBuffer(() -> MCNetworking.MOD_ID + " cables index buffer",
-                                                      GpuBuffer.USAGE_INDEX | GpuBuffer.USAGE_MAP_WRITE,
-                                                      indexBufferSize);
-        }
-
-        CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-
-        try (GpuBufferSlice.MappedView mappedView = this.indexBuffer.currentBuffer().slice(0, indexData.remaining()).map(false, true))
-        {
-            MemoryUtil.memCopy(indexData, mappedView.data());
-        }
-
-        return this.indexBuffer.currentBuffer();
     }
 
     public void close()
@@ -482,11 +382,7 @@ public class CablesRenderPipeline
             this.vertexBuffer = null;
         }
 
-        if (this.indexBuffer != null)
-        {
-            this.indexBuffer.close();
-            this.indexBuffer = null;
-        }
+        this.needsBufferRotate = false;
     }
 
     // Il record thread-safe da passare alla Drawing Phase

@@ -108,7 +108,8 @@ public class TerminalScreen extends Screen
 
         MutableComponent webUIButtonText = Component.translatable("ui." + MCNetworking.MOD_ID + ".open_in_webui");
         int webUIButtonWidth = this.font.width(webUIButtonText) + 8;
-        this.webUIButton = new Button.Builder(webUIButtonText, ConfirmLinkScreen.confirmLink(this, URI.create(webUIUrl), true))
+        this.webUIButton = Button
+                .builder(webUIButtonText, ConfirmLinkScreen.confirmLink(this, URI.create(webUIUrl), true))
                 .bounds(this.width - webUIButtonWidth - 12, 12, webUIButtonWidth, 20)
                 .build();
         this.addRenderableWidget(webUIButton);
@@ -136,7 +137,7 @@ public class TerminalScreen extends Screen
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a)
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics)
     {
         // Sfondo
         graphics.fill(0, 0, this.width, this.height, BACKGROUND);
@@ -173,7 +174,7 @@ public class TerminalScreen extends Screen
         // Scroll bar
         this.renderScrollbar(graphics);
 
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override
@@ -186,7 +187,7 @@ public class TerminalScreen extends Screen
                 int modifiers = event.modifiers();
                 // Tolgo lo shift premuto
                 modifiers &= ~InputConstants.MOD_SHIFT;
-                KeyEvent event1 = new KeyEvent(event.key(), event.keycode(), modifiers);
+                KeyEvent event1 = new KeyEvent(event.key(), event.keycode(), modifiers, event.repeat());
                 return super.keyPressed(event1);
             }
 
